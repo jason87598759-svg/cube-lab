@@ -1,16 +1,7 @@
 // 解題器與方塊模型的自動測試：node tests/core.test.mjs [組數]
-import { readFileSync } from 'node:fs';
-import vm from 'node:vm';
-import { fileURLToPath } from 'node:url';
-import path from 'node:path';
+import { loadCore } from './load-core.mjs';
 
-const here = path.dirname(fileURLToPath(import.meta.url));
-const html = readFileSync(path.join(here, '..', 'index.html'), 'utf8');
-const m = /<script id="cube-core">([\s\S]*?)<\/script>/.exec(html);
-if (!m) throw new Error('找不到 cube-core 程式');
-const ctx = { console };
-vm.createContext(ctx);
-vm.runInContext(m[1], ctx);
+const ctx = loadCore();
 const C = ctx.CubeCore;
 const N = Number(process.argv[2] || 2000);
 

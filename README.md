@@ -64,11 +64,33 @@
 
 ## 使用方式
 
-直接用瀏覽器打開 `index.html`（需要網路，3D 函式庫 three.js 從 CDN 載入）。以 1920×1080 桌機畫面為主。
+- 網址：https://jason87598759-svg.github.io/cube-lab/ （手機、電腦都能開；手機可以「加到主畫面」當 App 用）
+- 第一次開過之後，沒有網路也能用（離線快取）。網站有新版本時，畫面上方會出現「有新版本可以用了」，按「重新整理」就會換成新版。
+- 也可以直接用瀏覽器打開 `index.html`（需要網路，three.js 從 CDN 載入；直接開檔案不會啟用離線快取）。
+- 電腦鍵盤：`→` 下一步、`←` 上一步、`R` 重播這一步；空白鍵只在計時器分頁使用。
+- 手機：畫面最下面有「上一步／重播／下一步」大按鈕；3D 方塊單指拖曳旋轉、雙指縮放；計時器按住數字開始。
 
-鍵盤：`→` 下一步、`←` 上一步、`R` 重播這一步；空白鍵只在計時器分頁使用。
+## 檔案
+
+| 檔案 | 內容 |
+| --- | --- |
+| `index.html` | 介面、3D、教學內容 |
+| `cube-core.js` | 方塊模型與層先法解題器（瀏覽器和 node 測試共用） |
+| `sw.js`、`manifest.webmanifest`、`icons/` | 離線快取與「加到主畫面」 |
+| `tools/stamp-sw.mjs` | 依檔案內容更新 `sw.js` 的版本號，**每次部署前要跑** |
+| `tools/make-icons.mjs` | 產生 App 圖示 |
+
+## 部署
+
+GitHub Pages 從 `main` 分支根目錄發佈。改完檔案後：
+
+1. `node tools/stamp-sw.mjs`（沒跑的話手機不會偵測到新版本；`tests/sw.test.mjs` 會擋下來）
+2. commit、推到 `main`，約一分鐘後生效。
 
 ## 測試
 
 - 解題器：`node tests/core.test.mjs 2000`（隨機打亂 2,000 組，驗證每組都能解完、關卡順序正確、公式不破壞已完成的部分）
-- 瀏覽器：先在任意資料夾 `npm i playwright-core`，再執行 `PW_DIR=<那個資料夾> node tests/e2e.mjs`（使用本機 Chrome，截圖存在 `.shots/`）
+- 離線快取設定：`node tests/sw.test.mjs`
+- 瀏覽器：先在任意資料夾 `npm i playwright-core`，再執行（使用本機 Chrome，截圖存在 `.shots/`）
+  - 桌機：`PW_DIR=<那個資料夾> node tests/e2e.mjs`
+  - 手機 390×844（觸控、離線、新版本提示）：`PW_DIR=<那個資料夾> node tests/mobile.mjs`
