@@ -86,7 +86,22 @@ body.full .panel { border-left: 0; padding: 36px 72px 80px; }
   radial-gradient(ellipse at 50% 45%, #0f1a26 0%, #070a0f 62%),
   var(--bg); }
 .view canvas { display: block; width: 100%; height: 100%; outline: none; cursor: grab; position: relative; z-index: 1; }
-.hud-corner, .hud-ruler-x, .hud-ruler-y, .hud-label, .view-tools, .view-hint, .callout, .view-error { z-index: 2; }
+.hud-corner, .hud-ruler-x, .hud-ruler-y, .hud-label, .view-tools, .view-hint, .callout, .view-error, .pins, .phase-banner, .try-pad { z-index: 2; }
+.pins { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.pin { position: absolute; left: 0; top: 0; padding: 3px 10px; font-size: 15px; white-space: nowrap; background: rgba(6, 10, 16, .88); border: 1px solid var(--accent); color: #fff; transition: opacity .2s; }
+.pin.start { border-color: #4dff9a; color: #4dff9a; } .pin.end { border-color: #ff5a6e; color: #ff8a98; }
+.pin.num { padding: 0 6px; font-family: var(--mono); font-size: 13px; border-color: #ffb547; color: #ffb547; }
+.phase-banner { position: absolute; left: 50%; bottom: 70px; transform: translateX(-50%); padding: 10px 22px; background: rgba(6, 10, 16, .9); border: 1px solid var(--accent); font-size: 22px; font-weight: 700; color: #fff; max-width: calc(100% - 40px); text-align: center; pointer-events: none; }
+.phase-banner[hidden] { display: none; }
+.phase-banner.away { border-color: #ff9a2e; color: #ffc27a; } .phase-banner.back { border-color: #4dff9a; color: #8dffbf; }
+.phase-banner small { display: block; font-size: 15px; font-weight: 400; color: var(--text2); margin-top: 2px; }
+.try-pad { position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%); display: flex; flex-direction: column; gap: 8px; align-items: stretch; width: min(560px, calc(100% - 24px)); padding: 10px 12px; background: rgba(6, 10, 16, .92); border: 1px solid var(--accent-line); }
+.try-pad[hidden] { display: none; }
+.try-pad .tmsg { font-size: 16px; color: var(--text2); text-align: center; line-height: 1.4; }
+.try-pad .tmsg.bad { color: var(--bad); } .try-pad .tmsg.ok { color: var(--ok); }
+.try-pad .trow { display: flex; gap: 8px; }
+.try-pad .trow .btn { flex: 1; white-space: normal; line-height: 1.25; min-height: 54px; }
+.try-pad .trow .btn b { font-family: var(--mono); font-size: 24px; margin-right: 4px; }
 .view canvas:active { cursor: grabbing; }
 .view .grid { position: absolute; inset: 0; pointer-events: none; opacity: .5;
   background-image: linear-gradient(rgba(63,224,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(63,224,255,.035) 1px, transparent 1px);
@@ -164,6 +179,9 @@ ul.clean li::marker { color: var(--accent); }
 .player .controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 .player .ctlrow .spacer { flex: 1; }
 .player .explain { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--text2); font-size: 19px; line-height: 1.7; }
+.player .mnote { margin: -2px 0 12px; padding: 10px 14px; background: rgba(63,224,255,.06); border-left: 3px solid var(--accent); color: var(--text); font-size: 19px; line-height: 1.55; }
+.player .mnote .mv { font-family: var(--mono); font-size: 26px; font-weight: 700; color: #fff; margin-right: 8px; }
+.player .mnote .ef { display: block; color: var(--warn); font-size: 17px; margin-top: 2px; }
 .player .explain .k { color: var(--dim); font-size: 14px; font-family: var(--mono); letter-spacing: .14em; display: block; }
 .player .done-banner { color: var(--ok); font-size: 26px; font-weight: 700; padding: 18px 0 6px; }
 .alg-inline { font-family: var(--mono); color: #fff; white-space: nowrap; font-size: .95em; padding: 0 2px; }
@@ -334,6 +352,72 @@ textarea:focus { outline: 1px solid var(--accent); }
   .net-note::before { content: "小展開圖：點一下可以切換到那一面。"; }
   .targets li { font-size: 15px; padding: 8px 10px; }
   .toast { bottom: 100px; font-size: 15px; }
+}
+
+
+/* ---------- 四步教學、動手試、小問答 ---------- */
+.coach { border-color: var(--accent-line); padding: 14px 18px; }
+.coach-steps { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.coach-steps button { flex: 1; min-width: 74px; min-height: 46px; background: #0b1118; border: 1px solid var(--line2); color: var(--dim); font-size: 17px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.coach-steps button b { font-family: var(--mono); width: 22px; height: 22px; display: grid; place-items: center; border: 1px solid currentColor; font-size: 13px; }
+.coach-steps button.on { border-color: var(--accent); background: var(--accent-bg); color: #fff; }
+.coach-steps button.done { color: var(--ok); border-color: rgba(93,242,162,.35); }
+.coach-steps .trk { flex: 1.3; color: var(--warn); border-color: rgba(255,181,71,.45); }
+.coach-steps .trk.on { background: rgba(255,181,71,.12); color: #fff; }
+.coach-body p { margin-bottom: 8px; }
+.coach .cbig { font-size: 21px; color: #fff; line-height: 1.55; }
+.tag { display: inline-block; font-size: 14px; padding: 0 8px; margin-right: 8px; border: 1px solid; }
+.tag.o { color: #ffc27a; border-color: #ff9a2e; } .tag.g { color: #8dffbf; border-color: #4dff9a; }
+.track-box { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line2); }
+.route { list-style: none; margin: 6px 0 8px; padding-left: 0; columns: 2; column-gap: 24px; font-size: 16px; }
+.route li { margin: 2px 0; break-inside: avoid; }
+.route li.still { color: var(--faint); }
+.metaphor { margin-top: 12px; padding: 12px 16px; border-left: 3px solid var(--warn); background: rgba(255,181,71,.06); color: var(--text2); }
+.metaphor b { color: var(--warn); }
+.daisy-card ol { padding-left: 1.4em; }
+.daisy-card li { margin: 8px 0; }
+.daisy-card b { color: #fff; }
+.try-card { border-color: var(--accent-line); }
+.try-prog { display: flex; flex-wrap: wrap; gap: 4px; margin: 4px 0 10px; font-family: var(--mono); }
+.try-prog span { min-width: 34px; text-align: center; padding: 2px 4px; border: 1px solid var(--line2); color: var(--faint); font-size: 17px; }
+.try-prog span.ok { color: var(--ok); border-color: rgba(93,242,162,.4); }
+.try-prog span.cur { color: #fff; border-color: var(--accent); background: var(--accent-bg); }
+body.trying #lessonPlayer, body.trying #coach { display: none; }
+.anim-stop-row { margin-bottom: 10px; } .anim-stop-row:not(:has(.btn:not([hidden]))) { display: none; }
+.quiz-card { border-color: var(--accent-line); }
+.lq { padding: 10px 0; border-bottom: 1px dashed var(--line2); }
+.lq:last-of-type { border-bottom: 0; }
+.lq-q { font-size: 19px; color: #fff; }
+.lq-opts { display: grid; gap: 8px; }
+.lq-opts .btn { justify-content: flex-start; text-align: left; white-space: normal; line-height: 1.4; }
+.lq-opts .btn.right { --c: var(--ok); color: var(--ok); opacity: 1; }
+.lq-opts .btn.wrong { --c: var(--bad); color: var(--bad); }
+.lq-fb { margin-top: 8px; font-size: 17px; } .lq-fb.ok { color: var(--ok); } .lq-fb.no { color: var(--bad); }
+.lq-pass { margin-top: 12px; font-size: 21px; font-weight: 700; color: var(--ok); }
+.snode.passed .dot { background: rgba(93,242,162,.2); border-color: var(--ok); color: var(--ok); }
+.snode.passed .ct { color: var(--ok); }
+@media (max-width: 820px) {
+  .panel .btn { white-space: normal; text-align: center; line-height: 1.35; }
+  .coach { padding: 10px 12px; }
+  .coach-steps { gap: 4px; }
+  .coach-steps button { min-width: 0; font-size: 15px; min-height: 44px; padding: 2px; gap: 3px; }
+  .coach-steps button b { width: 18px; height: 18px; font-size: 11px; }
+  .coach-steps .trk { flex-basis: 100%; }
+  .coach .cbig { font-size: 17px; }
+  .route { columns: 1; font-size: 15px; }
+  .player .mnote { font-size: 16px; }
+  .player .mnote .mv { font-size: 22px; }
+  .player .mnote .ef { font-size: 15px; }
+  .pin { font-size: 12px; padding: 1px 6px; }
+  .phase-banner { top: 8px; bottom: auto; font-size: 16px; padding: 6px 12px; }
+  .phase-banner small { font-size: 12px; }
+  .try-pad { bottom: 6px; padding: 6px 8px; gap: 5px; }
+  .try-pad .tmsg { font-size: 13px; }
+  .try-pad .trow .btn { min-height: 46px; font-size: 14px; padding: 4px 6px; }
+  .try-pad .trow .btn b { font-size: 19px; }
+  .try-pad .trow .btn.small { min-height: 38px; }
+  body.trying .view .callout, body.trying .view-hint { display: none; }
+  .lq-q { font-size: 17px; }
 }
 
 /* ---------- 新版本提示 ---------- */
@@ -536,6 +620,9 @@ button, .tok, .snode { touch-action: manipulation; }
         <button class="btn small" id="btnBottom">看底面</button>
         <button class="btn small" id="btnResetView">重設視角</button>
       </div>
+      <div class="pins" id="pins"></div>
+      <div class="phase-banner" id="phaseBanner" hidden></div>
+      <div class="try-pad" id="tryPad" hidden></div>
       <div class="callout" id="callout" hidden>
         <div class="callout-label" id="calloutLabel">下一動 · NEXT</div>
         <div class="callout-move" id="calloutMove">R</div>
@@ -610,6 +697,9 @@ button, .tok, .snode { touch-action: manipulation; }
         <div class="stage-map" id="stageMap"></div>
         <div id="lessonHead"></div>
         <div class="subtabs" id="lessonTabs"><button data-t="learn" class="on">學習</button><button data-t="practice">練習</button></div>
+        <div class="row anim-stop-row"><button class="btn warn" id="animStop" hidden>■ 停止動畫</button></div>
+        <div id="tryPanel" hidden></div>
+        <div id="coach"></div>
         <div id="lessonPlayer"></div>
         <div id="lessonLearn"></div>
         <div id="lessonPractice" hidden></div>
@@ -734,6 +824,7 @@ button, .tok, .snode { touch-action: manipulation; }
 
 <script src="cube-core.js"></script>
 <script src="cube-input.js"></script>
+<script src="cube-teach.js"></script>
 
 <script>
 /* three.js 從 CDN 載入，若 10 秒內沒有完成就顯示錯誤訊息 */
@@ -748,6 +839,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const C = window.CubeCore;
 const CI = window.CubeInput;
+const CT = window.CubeTeach;
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
@@ -858,6 +950,9 @@ class Viewer {
     this.glowGeo = new RoundedBoxGeometry(1.1, 1.1, 1.1, 3, 0.16);
     this.glowMat = new THREE.MeshBasicMaterial({ color: 0x3fe0ff, transparent: true, opacity: 0.42, side: THREE.BackSide, depthWrite: false, toneMapped: false });
     this.alertMat = new THREE.MeshBasicMaterial({ color: 0xff3048, transparent: true, opacity: 0.75, side: THREE.BackSide, depthWrite: false, toneMapped: false });
+    const tintMat = c => new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.7, side: THREE.BackSide, depthWrite: false, toneMapped: false });
+    this.tintMats = { changed: tintMat(0xff9a2e), away: tintMat(0xff9a2e), back: tintMat(0x4dff9a), sel: tintMat(0x3fe0ff) };
+    this.tints = null; this.pins = []; this.trail = null;
     this.greyColor = new THREE.Color('#3a4350');
     this.stickerGeo = new THREE.ExtrudeGeometry(roundedRectShape(0.8, 0.13), { depth: 0.012, bevelEnabled: true, bevelThickness: 0.008, bevelSize: 0.012, bevelSegments: 2, curveSegments: 6 });
     this.meshes = this.cube.cubies.map(k => this.buildCubie(k));
@@ -881,7 +976,8 @@ class Viewer {
       const tol = down[2] === 'touch' ? 12 : 5;
       down = null;
       if (moved >= tol) return;
-      if (this.onPickSticker) this.onPickSticker(this.pickSticker(e.clientX, e.clientY));
+      if (this.onTapFace) { if (!this.busy) this.onTapFace(this.pickFace(e.clientX, e.clientY)); }
+      else if (this.onPickSticker) this.onPickSticker(this.pickSticker(e.clientX, e.clientY));
       else if (this.onPick) this.onPick(this.pick(e.clientX, e.clientY));
     });
     new ResizeObserver(() => this.resize()).observe(host);
@@ -986,7 +1082,7 @@ class Viewer {
     }
     const want = (!this.busy && settings.arrows) ? this.arrowMove : null;
     if (want !== this.arrowShown) this.showArrow(want);
-    if (this.dirty) { this.renderer.render(this.scene, this.camera); this.dirty = false; }
+    if (this.dirty) { this.renderer.render(this.scene, this.camera); this.updatePins(); this.dirty = false; }
   }
   /* ----- 高亮 ----- */
   setFocus(ids) { this.focusIds = ids && ids.length ? ids.slice() : null; this.applyLook(); }
@@ -1006,8 +1102,9 @@ class Viewer {
       });
       g.userData.body.material = f ? this.bodyMat : this.bodyDimMat;
       const bad = !!(alert && alert.indexOf(id) >= 0);
-      g.userData.glow.material = bad ? this.alertMat : this.glowMat;
-      g.userData.glow.visible = bad || !!(on && f);
+      const tint = this.tints && this.tints[id];
+      g.userData.glow.material = bad ? this.alertMat : tint ? this.tintMats[tint] : this.glowMat;
+      g.userData.glow.visible = bad || !!tint || !!(on && f);
     });
     this.dirty = true;
   }
@@ -1052,6 +1149,72 @@ class Viewer {
     this.arrowGroup = g;
     this.scene.add(g);
   }
+  /* 用不同顏色的外框標出一些塊：{ id: 'changed' | 'away' | 'back' | 'sel' } */
+  setTints(map) { this.tints = map && Object.keys(map).length ? Object.assign({}, map) : null; this.applyLook(); }
+  /* 3D 上的文字標籤：[{ id（跟著塊走）或 pos（固定位置）, text, cls }] */
+  setPins(list) {
+    const layer = $('#pins');
+    layer.innerHTML = '';
+    this.pins = (list || []).map(p => {
+      const el = document.createElement('div');
+      el.className = 'pin ' + (p.cls || '');
+      el.textContent = p.text;
+      layer.appendChild(el);
+      return Object.assign({ el }, p);
+    });
+    this.dirty = true;
+  }
+  updatePins() {
+    if (!this.pins.length) return;
+    const w = this.host.clientWidth, h = this.host.clientHeight, v = new THREE.Vector3();
+    this.pins.forEach(p => {
+      if (p.id != null) { this.meshes[p.id].getWorldPosition(v); v.multiplyScalar(1.3); }
+      else v.set(p.pos[0], p.pos[1], p.pos[2]);
+      const facing = v.clone().normalize().dot(this.camera.position.clone().normalize()) > -0.15;
+      v.project(this.camera);
+      p.el.style.transform = `translate(${((v.x + 1) / 2 * w).toFixed(1)}px, ${((1 - v.y) / 2 * h).toFixed(1)}px) translate(-50%, -50%)`;
+      p.el.style.opacity = facing ? '' : '0.35';
+    });
+  }
+  /* 移動軌跡：點是塊中心的座標，畫在方塊外面一點 */
+  setTrail(points, marks) {
+    if (this.trail) { this.scene.remove(this.trail); this.trail.traverse(o => { if (o.geometry) o.geometry.dispose(); }); this.trail = null; }
+    this.dirty = true;
+    if (!points || points.length < 2) return;
+    const out = points.map(p => { const m = Math.max(Math.abs(p[0]), Math.abs(p[1]), Math.abs(p[2])) || 1; const k = 1.72 / m; return new THREE.Vector3(p[0] * k, p[1] * k, p[2] * k); });
+    const g = new THREE.Group();
+    const mat = new THREE.MeshBasicMaterial({ color: 0xffb547, toneMapped: false });
+    const path = new THREE.CurvePath();
+    for (let i = 1; i < out.length; i++) if (out[i].distanceTo(out[i - 1]) > 1e-6) path.add(new THREE.LineCurve3(out[i - 1], out[i]));
+    if (path.curves.length) g.add(new THREE.Mesh(new THREE.TubeGeometry(path, Math.max(8, path.curves.length * 2), 0.05, 6, false), mat));
+    const dot = (p, c, r) => { const m = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 12), new THREE.MeshBasicMaterial({ color: c, toneMapped: false })); m.position.copy(p); g.add(m); };
+    dot(out[0], 0x4dff9a, 0.16);
+    (marks || []).slice(1, -1).forEach(i => dot(out[i], 0xffb547, 0.09));
+    dot(out[out.length - 1], 0xff5a6e, 0.16);
+    this.trail = g;
+    this.scene.add(g);
+    this.trailOut = out;
+  }
+  /* 點到外表的哪一面、哪個位置（方塊沒在轉的時候用） */
+  pickFace(x, y) {
+    const rect = this.renderer.domElement.getBoundingClientRect();
+    const ndc = new THREE.Vector2(((x - rect.left) / rect.width) * 2 - 1, -((y - rect.top) / rect.height) * 2 + 1);
+    this.raycaster.setFromCamera(ndc, this.camera);
+    const o = this.raycaster.ray.origin, d = this.raycaster.ray.direction, O = [o.x, o.y, o.z], D = [d.x, d.y, d.z];
+    let best = null;
+    for (let ax = 0; ax < 3; ax++) for (const sg of [1, -1]) {
+      if (D[ax] * sg >= 0) continue;
+      const t = (sg * 1.5 - O[ax]) / D[ax];
+      const P = [0, 1, 2].map(i => O[i] + D[i] * t);
+      if (t <= 0 || [0, 1, 2].some(i => i !== ax && Math.abs(P[i]) > 1.5)) continue;
+      if (!best || t < best.t) {
+        const pos = P.map((v, i) => i === ax ? sg : v < -0.5 ? -1 : v > 0.5 ? 1 : 0);
+        const nv = [0, 0, 0]; nv[ax] = sg;
+        best = { t, face: C.faceOf(nv), pos };
+      }
+    }
+    return best;
+  }
   /* 塗色模式：方塊停在完成狀態的位置，每格貼紙顯示輸入的顏色（null 顯示灰色） */
   setPaint(fl) {
     this.flush();
@@ -1079,19 +1242,7 @@ class Viewer {
     this.raycaster.setFromCamera(ndc, this.camera);
     if (this.painting) {
       /* 塗色模式方塊不會動：直接算視線先碰到外表的哪一面、哪一格（點到貼紙間的縫也算） */
-      const o = this.raycaster.ray.origin, d = this.raycaster.ray.direction, O = [o.x, o.y, o.z], D = [d.x, d.y, d.z];
-      let best = null;
-      for (let ax = 0; ax < 3; ax++) for (const sg of [1, -1]) {
-        if (D[ax] * sg >= 0) continue;
-        const t = (sg * 1.5 - O[ax]) / D[ax];
-        const P = [0, 1, 2].map(i => O[i] + D[i] * t);
-        if (t <= 0 || [0, 1, 2].some(i => i !== ax && Math.abs(P[i]) > 1.5)) continue;
-        if (!best || t < best.t) {
-          const pos = P.map((v, i) => i === ax ? sg : v < -0.5 ? -1 : v > 0.5 ? 1 : 0);
-          const nv = [0, 0, 0]; nv[ax] = sg;
-          best = { t, face: C.faceOf(nv), pos };
-        }
-      }
+      const best = this.pickFace(x, y);
       if (!best) return null;
       return { id: this.cube.at(best.pos).id, face: best.face, idx: CI.cellIndex(best.face, best.pos) };
     }
@@ -1172,6 +1323,7 @@ class Player {
       this.stepEnd[si] = this.flat.length;
     });
     this.p = opts.pointer || 0;
+    this.noteCache = {};
     this.emptyText = opts.emptyText || '';
     this.finished = false;
     if (this.active) this.v.setState(this.stateAt(this.p));
@@ -1295,10 +1447,22 @@ class Player {
     formula.classList.toggle('compact', step.moves.length > 14);
     const ex = el.querySelector('.explain');
     ex.hidden = false;
-    ex.innerHTML = step.explain ? `<span class="k">為什麼 · WHY</span>${fmt(step.explain)}` : '';
+    const mn = !this.atEnd && !this.looping ? (this.opts.moveNote ? this.opts.moveNote(this.p, this) : this.opts.notes ? this.noteHTML(this.p) : '') : '';
+    ex.innerHTML = (mn ? `<div class="mnote">${mn}</div>` : '') + (step.explain ? `<span class="k">為什麼 · WHY</span>${fmt(step.explain)}` : '');
     this.hints();
     if (this.atEnd && !this.finished && !this.looping) { this.finished = true; this.opts.onFinish && this.opts.onFinish(this); }
     this.opts.onChange && this.opts.onChange(this);
+  }
+  /* 第 p 下的白話說明（每一步第一次用到時才計算） */
+  noteHTML(p) {
+    const f = this.flat[p];
+    if (!f) return '';
+    const step = this.steps[f.si];
+    if (typeof step.stage !== 'number') return '';
+    if (!this.noteCache[f.si]) this.noteCache[f.si] = CT.moveNotes(this.stateAt(this.stepStart[f.si]), step);
+    const n = this.noteCache[f.si][p - this.stepStart[f.si]];
+    if (!n) return '';
+    return `<span class="k">這一下 · THIS MOVE</span><span class="mv">${esc(n.move)}</span>${esc(n.plain)}${n.note ? '：' + esc(n.note) : ''}${n.effect ? `<span class="ef">做完這一下：${esc(n.effect)}</span>` : ''}`;
   }
   hints() {
     if (!this.active) return;
@@ -1393,13 +1557,19 @@ const LESSONS = {
     recog: [
       '拿法：黃色朝上、綠色朝前。第 1～3 關白色都在底下。',
       '先找出 4 顆「白色邊塊」：白色加上另一個顏色的兩色塊（白綠、白紅、白藍、白橘）。',
-      '第一步「雛菊」：把這 4 顆都送到頂層、白色朝上，圍在黃色中心旁邊，像 4 片花瓣。',
+      '第一步「雛菊」：把這 4 顆都送到頂層、白色朝上，圍在黃色中心旁邊，像 4 片白色花瓣圍著黃色的花心。',
+      '注意：花心是黃色才是對的，不是做錯了！白色中心在底下，雛菊只是先把白色邊塊集合在頂層，第二步才翻到白色那一面（看下面的說明和動畫）。',
       '白色邊塊可能在三個地方：頂層但白色朝側面、中層、底層。每種情況轉法不同，看下面的示範。',
       '如果頂層要放的位置已經有花瓣，先轉 U 把空位轉過來，再送上去。',
       '第二步「翻下去」：轉整顆方塊讓某片花瓣的側面顏色對到的中心朝前，轉 U 讓花瓣停在正前方，再轉 F2，花瓣就翻到底層。4 片都做一次。'
     ],
+    daisy: [
+      '白色十字最後要做在<b>底面</b>（白色中心那一面）。可是底面朝下，看不到，也很難直接把邊塊放進去。',
+      '<b>頂層</b>可以隨便轉 U，不會影響下面兩層，也看得最清楚。所以先把 4 顆白色邊塊都送到頂層「暫存」：白色朝上，圍在黃色中心旁邊。這就是雛菊，花心是黃色是對的。',
+      '最後把每一片花瓣轉到「跟它另一個顏色同色的中心」正上方，轉 F2（前面轉半圈），它就從頂層翻到底層：白色從朝上變成朝下，剛好貼到白色中心那一面。4 片都翻完，底面就是白色十字。'
+    ],
     demos: [['daisy-mid', '中層的白色邊塊'], ['daisy-top', '頂層、白色朝側面'], ['daisy-bottom', '底層、白色朝側面'], ['daisy-down', '底層、白色朝下'], ['cross-flip', '花瓣翻到底層']],
-    why: '雛菊法的好處是幾乎不會弄亂：花瓣都在頂層，送新的花瓣上去之前先轉 U 讓空位對準，就不會把已經放好的花瓣擠下去。翻下去的時候用 F2（轉半圈），只動前面這一面，其他花瓣在頂層的另外三邊，完全不受影響；已經翻下去的白色邊塊在底層，U 也碰不到。',
+    why: '雛菊法的好處是幾乎不會弄亂，而且全程都在看得到的頂層操作：花瓣都在頂層，送新的花瓣上去之前先轉 U 讓空位對準，就不會把已經放好的花瓣擠下去。翻下去的時候用 F2（轉半圈），只動前面這一面，其他花瓣在頂層的另外三邊，完全不受影響；已經翻下去的白色邊塊在底層，U 也碰不到。',
     sheet: [{ d: null, t: '雛菊：4 顆白色邊塊送到頂層、白色朝上', a: '依位置不同（看教學）' }, { d: null, t: '花瓣側面對齊中心、停在正前方，轉半圈翻下去', a: 'F2' }]
   },
   2: {
@@ -1453,7 +1623,7 @@ const LESSONS = {
     ],
     cases: [['sune-0', '0 個黃角', '左前上的黃色朝左'], ['sune-1', '1 個黃角（小魚）', '黃角放左前上'], ['sune-2', '2 個黃角', '左前上的黃色朝前']],
     demos: [['sune-0', '0 個黃角'], ['sune-1', '1 個黃角'], ['sune-2', '2 個黃角']],
-    why: '公式裡每一次 R 都會配一次 R\'，中間只轉 U，所以被 R 帶上去的前兩層塊最後都會回到原位。黃色十字也會保持（邊塊一直是黃色朝上），被改變的只有頂層角塊的方向。',
+    why: '公式裡每一次 R 都會配一次 R\'，中間只轉 U，所以被 R 帶上去的前兩層塊最後都會回到原位。黃色十字也會保持（邊塊一直是黃色朝上）。被改變的只有頂層：角塊的方向會變，頂層幾顆塊的位置也會跟著換（第 6、7 關會再把位置排好），所以這一關只要看頂面是不是全黃。',
     sheet: [{ d: 'sune-0', t: '0 個：左前上的黃色朝左' }, { d: 'sune-1', t: '1 個：黃角放左前上' }, { d: 'sune-2', t: '2 個：左前上的黃色朝前', a: "R U R' U R U2 R'" }]
   },
   6: {
@@ -1527,6 +1697,9 @@ function showPage(name) {
   viewer.onPick = null;
   viewer.onPickSticker = null;
   viewer.setAlert(null);
+  viewer.setTints(null);
+  viewer.setPins(null);
+  viewer.setTrail(null);
   viewer.clearPaint();
   viewer.setArrowMove(null);
   viewer.setFocus(null);
@@ -1672,17 +1845,132 @@ document.addEventListener('click', e => { const g = e.target.closest('[data-goto
   renderQuiz();
 })();
 
+/* ---------- 自己動手試：點方塊的面來轉，程式判斷有沒有做對 ---------- */
+class TryMode {
+  constructor(host) { this.host = host; this.on = false; }
+  start(cube, moves, opts = {}) {
+    this.cube0 = cube.clone(); this.moves = moves.slice(); this.opts = opts;
+    this.i = 0; this.half = null; this.wrong = []; this.sel = null; this.on = true; this.done = false; this.msg = ''; this.msgCls = '';
+    document.body.classList.add('trying');
+    viewer.setState(cube); viewer.setFocus(null); viewer.setTints(null); viewer.setPins(null); viewer.setTrail(null); viewer.setArrowMove(null); callout.hide();
+    viewer.onTapFace = hit => this.tap(hit);
+    this.msg = '點方塊上你要轉的那一面，再選轉的方向。'; this.render();
+  }
+  stop(silent) {
+    if (!this.on) return;
+    this.on = false;
+    document.body.classList.remove('trying');
+    viewer.onTapFace = null; viewer.setTints(null);
+    $('#tryPad').hidden = true; this.host.innerHTML = ''; this.host.hidden = true;
+    if (!silent && this.opts.onStop) this.opts.onStop();
+  }
+  layerIds(face) {
+    const d = C.MOVE_DEF[face];
+    return viewer.cube.cubies.filter(k => k.pos[d.axis] === d.layer).map(k => k.id);
+  }
+  selLook() {
+    const map = {};
+    if (this.sel && !this.done) this.layerIds(this.sel).forEach(id => { map[id] = 'sel'; });
+    viewer.setTints(map);
+  }
+  tap(hit) {
+    if (!this.on || this.done) return;
+    this.sel = hit ? hit.face : null;
+    this.selLook();
+    if (this.sel && !this.wrong.length) { this.msg = `選了${C.FACE_NAME[this.sel]}（發光的那一層）。要往哪個方向轉？`; this.msgCls = ''; }
+    this.render();
+  }
+  user(mv) {
+    if (!this.on || this.done || viewer.busy) return;
+    const exp = this.moves[this.i];
+    if (this.wrong.length) {
+      if (mv === C.invertMove(this.wrong[this.wrong.length - 1])) { this.undo(); return; }
+      this.msg = '先按「倒回這一步」，把做錯的那一下轉回來。'; this.msgCls = 'bad'; this.render(); return;
+    }
+    const e = C.parseMove(exp), m = C.parseMove(mv);
+    let good = false, finish = false;
+    if (e.face === m.face) {
+      if (e.amt === 2) {
+        if (this.half == null) { good = true; this.half = m.amt; }
+        else if (m.amt === this.half) { good = true; finish = true; }
+      } else if (e.amt === m.amt) { good = true; finish = true; }
+    }
+    viewer.play(mv);
+    if (!good) {
+      this.wrong.push(mv);
+      const extra = this.half != null ? `（${exp} 要同一個方向轉兩下，你已經轉了一下）` : '';
+      this.msg = `第 ${this.i + 1} 下錯了：應該是 ${exp}（${CT.MOVE_PLAIN[exp]}），你做的是 ${mv}（${CT.MOVE_PLAIN[mv]}）${extra}。`;
+      this.msgCls = 'bad';
+    } else if (!finish) {
+      this.msg = `對！${exp} 是轉兩下，同一個方向再轉一下。`; this.msgCls = 'ok';
+    } else {
+      this.i++; this.half = null;
+      if (this.i >= this.moves.length) {
+        this.done = true; this.sel = null;
+        this.msg = '✓ 全部做對了！'; this.msgCls = 'ok';
+        if (this.opts.onDone) this.opts.onDone();
+      } else { this.msg = `✓ 第 ${this.i} 下做對了，繼續。`; this.msgCls = 'ok'; }
+    }
+    this.selLook();
+    this.render();
+  }
+  undo() {
+    if (!this.wrong.length || viewer.busy) return;
+    viewer.play(C.invertMove(this.wrong.pop()));
+    this.msg = this.wrong.length ? '還有做錯的，再倒回一步。' : `好，倒回來了。第 ${this.i + 1} 下再試一次。`;
+    this.msgCls = this.wrong.length ? 'bad' : '';
+    this.render();
+  }
+  hint() {
+    if (this.done || this.wrong.length) return;
+    const exp = this.moves[this.i];
+    if (C.isRotation(exp)) { this.msg = `提示：下一下是轉整顆方塊（${exp}：${CT.MOVE_PLAIN[exp]}）。`; this.msgCls = ''; this.render(); return; }
+    this.sel = exp[0]; this.selLook();
+    this.msg = `提示：下一下要轉${C.FACE_NAME[exp[0]]}（已經幫你選好，發光的那一層）。方向自己想想看。`; this.msgCls = '';
+    this.render();
+  }
+  render() {
+    if (!this.on) return;
+    const pad = $('#tryPad'); pad.hidden = false;
+    const rot = this.moves.some(C.isRotation);
+    let h = `<div class="tmsg ${this.msgCls}">${esc(this.msg)}</div>`;
+    if (this.wrong.length) h += `<div class="trow"><button class="btn warn" data-t="undo">↶ 倒回這一步</button></div>`;
+    else if (this.sel && !this.done) {
+      const f = this.sel;
+      h += `<div class="trow"><button class="btn" data-mv="${f}"><b>${f}</b>${CT.MOVE_PLAIN[f]}</button><button class="btn" data-mv="${f}'"><b>${f}'</b>${CT.MOVE_PLAIN[f + "'"]}</button></div>`;
+    }
+    if (rot && !this.done && !this.wrong.length) h += `<div class="trow"><button class="btn small" data-mv="y">y 整顆往左轉</button><button class="btn small" data-mv="y'">y' 整顆往右轉</button></div>`;
+    pad.innerHTML = h;
+    $$('[data-mv]', pad).forEach(b => b.onclick = () => this.user(b.dataset.mv));
+    const u = $('[data-t=undo]', pad); if (u) u.onclick = () => this.undo();
+    this.host.hidden = false;
+    this.host.innerHTML = `<div class="card try-card"><div class="label">自己動手試 · ${esc(this.opts.label || '')}</div>
+      <div class="try-prog">${this.moves.map((m, j) => `<span class="${j < this.i ? 'ok' : j === this.i && !this.done ? 'cur' : ''}">${j < this.i ? esc(m) : j === this.i && !this.done ? '?' : '·'}</span>`).join('')}</div>
+      <p>${this.done ? '全部做對了！' : `第 ${this.i + 1}／${this.moves.length} 下。`}點 3D 方塊上要轉的那一面，再用方塊下方的按鈕選方向。做錯會告訴你錯在哪一下，可以「倒回這一步」。</p>
+      <div class="row"><button class="btn" data-t="hint" ${this.done || this.wrong.length ? 'disabled' : ''}>提示：下一下轉哪面</button><button class="btn" data-t="restart">從頭再試</button><button class="btn primary" data-t="stop">結束，回到教學</button></div></div>`;
+    $('[data-t=hint]', this.host).onclick = () => this.hint();
+    $('[data-t=restart]', this.host).onclick = () => this.start(this.cube0, this.moves, this.opts);
+    $('[data-t=stop]', this.host).onclick = () => this.stop();
+  }
+}
+
 /* ---------- 七關教學 ---------- */
 (function () {
   let stage = Number(loadJSON('cubelab.v1.stage', 1)) || 1;
   let tab = 'learn';
   let practice = null; // { cube, setup, steps, counted, hintShown, revealed }
   let currentDemo = null;
+  let demo = null; // { cube, step, name }
+  let coachPhase = 'purpose', tracking = false, trackId = null;
+  let animToken = 0, animating = false;
+  const quizState = {};
+  const tryMode = new TryMode($('#tryPanel'));
   const player = new Player(viewer, $('#lessonPlayer'), {
-    loop: true,
+    loop: true, notes: true,
     meta: () => currentDemo ? `<span class="zh">${esc(currentDemo)}</span>` : '',
     metaEmpty: '', titleEmpty: '',
     doneText: '做完了！這一關的目標達成。',
+    onChange: () => renderCoach(),
     onFinish: () => {
       if (tab === 'practice' && practice && practice.revealed && !practice.counted) { practice.counted = true; addPractice(stage); renderMap(); renderPracticeInfo(); }
     }
@@ -1691,10 +1979,10 @@ document.addEventListener('click', e => { const g = e.target.closest('[data-goto
   function renderMap() {
     let h = '';
     for (let n = 0; n <= 7; n++) {
-      const cnt = progress.practice[n] || 0;
-      const cls = [n === stage ? 'on' : '', progress.seen[n] ? 'seen' : '', cnt ? 'practiced' : ''].join(' ');
-      const ct = n === 0 ? (progress.seen[0] ? '已看過' : '未開始') : (cnt ? `練習 ${cnt} 次` : (progress.seen[n] ? '已看過' : '未開始'));
-      h += `<button class="snode ${cls}" data-s="${n}"><span class="dot"><span>${n}</span></span><span class="nm">${STAGE_TITLES[n]}</span><span class="ct">${ct}</span></button>`;
+      const cnt = progress.practice[n] || 0, passed = n > 0 && progress.passed && progress.passed[n];
+      const cls = [n === stage ? 'on' : '', progress.seen[n] ? 'seen' : '', cnt ? 'practiced' : '', passed ? 'passed' : ''].join(' ');
+      const ct = n === 0 ? (progress.seen[0] ? '已看過' : '未開始') : passed ? '✓ 過關' + (cnt ? `・練 ${cnt}` : '') : (cnt ? `練習 ${cnt} 次` : (progress.seen[n] ? '已看過' : '未開始'));
+      h += `<button class="snode ${cls}" data-s="${n}"><span class="dot"><span>${passed ? '✓' : n}</span></span><span class="nm">${STAGE_TITLES[n]}</span><span class="ct">${ct}</span></button>`;
     }
     $('#stageMap').innerHTML = h;
     $$('#stageMap .snode').forEach(b => b.onclick = () => {
@@ -1703,7 +1991,14 @@ document.addEventListener('click', e => { const g = e.target.closest('[data-goto
       setStage(n);
     });
   }
+  function resetExtras() {
+    stopAnim(true);
+    tryMode.stop(true);
+    tracking = false; trackId = null;
+    viewer.onPick = null; viewer.setTrail(null); viewer.setPins(null); viewer.setTints(null);
+  }
   function setStage(n) {
+    resetExtras();
     stage = n; saveJSON('cubelab.v1.stage', n);
     practice = null;
     markSeen(n);
@@ -1714,16 +2009,255 @@ document.addEventListener('click', e => { const g = e.target.closest('[data-goto
     setTab(tab, true);
     setHudState('STAGE 0' + n);
   }
-  function setTab(t, force) {
+  function setTab(t) {
+    resetExtras();
+    if (curPage === 'lessons' && !player.active) { player.activate(); activePlayer = player; }
     tab = t;
     $$('#lessonTabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
     $('#lessonLearn').hidden = t !== 'learn';
     $('#lessonPractice').hidden = t !== 'practice';
     if (t === 'learn') loadDemo(LESSONS[stage].demos[0]);
-    else if (practice) showPracticeInPlayer();
-    else newPractice();
+    else { demo = null; renderCoach(); if (practice) showPracticeInPlayer(); else newPractice(); }
   }
   $$('#lessonTabs button').forEach(b => b.onclick = () => setTab(b.dataset.t));
+
+  /* ===== 四步教學：目的 → 觀察 → 動手 → 檢查 ===== */
+  function phaseNow() {
+    if (!demo || !player.flat.length) return 'purpose';
+    if (player.atEnd && !player.looping && !player.previewing) return 'check';
+    if (player.p > 0) return 'do';
+    return coachPhase;
+  }
+  function renderCoach() {
+    const el = $('#coach');
+    if (tab !== 'learn' || !demo || tryMode.on || animating) {
+      el.innerHTML = '';
+      if (!tryMode.on && !animating) { viewer.setPins(null); viewer.setTints(null); }
+      return;
+    }
+    const ph = phaseNow();
+    const PH = [['purpose', '目的'], ['observe', '觀察'], ['do', '動手'], ['check', '檢查']];
+    const idx = PH.findIndex(x => x[0] === ph);
+    let body = '';
+    const step = demo.step, start = demo.cube;
+    if (ph === 'purpose') {
+      body = `<p class="cbig">${esc(CT.purpose(start, step))}</p>
+        <p class="dim small">這串公式分成：${step.groups.map(g => `<b>${esc(g.label)}</b> <span class="alg-inline">${esc(g.moves.join(' '))}</span>`).join('　')}</p>
+        <div class="row"><button class="btn primary" data-go="observe">② 觀察：先找到目標塊 →</button></div>`;
+    } else if (ph === 'observe') {
+      const obs = CT.observe(start, step);
+      body = `<p>先別急著轉。${obs.length === 1 ? '這串公式要處理的是這一顆：' : '這串公式要看的是這幾顆：'}</p>
+        <ul class="targets">${obs.map(o => `<li data-id="${o.id}"><span class="pn">${esc(o.name)}</span><span>在「${esc(o.where)}」${o.facing ? '，' + esc(o.facing) : ''}</span></li>`).join('')}</ul>
+        <p class="dim small" style="margin-top:8px">3D 上有標籤、發光的就是它。對照手上的方塊，找到同一顆在同一個位置。</p>
+        <div class="row"><button class="btn primary" data-go="do">③ 開始動手 →</button></div>`;
+    } else if (ph === 'do') {
+      body = `<p>一次只轉一下：按「下一步」，播放器裡會寫出<b>這一下</b>在做什麼、目標塊被帶到哪裡。</p>
+        <div class="row"><button class="btn primary" id="coachTry">換你試試：自己點方塊轉</button></div>`;
+    } else {
+      const d = CT.diff(start, step.moves), done = CT.completedIds(start, stage);
+      const intact = done.filter(id => d.end.pieceSolved(d.end.byId(id))).length;
+      const names = ids => ids.slice(0, 6).map(id => C.pieceName(start.colorsOf(start.byId(id)))).join('、') + (ids.length > 6 ? `…等 ${ids.length} 顆` : '');
+      body = `<p><span class="tag o">橘色外框</span>被這串公式改變的塊（${d.changed.length} 顆）：${esc(names(d.changed))}</p>
+        <p><span class="tag g">綠色外框</span>途中被帶走、最後回到原位的塊：${d.back.length} 顆</p>
+        ${done.length ? `<p>${intact === done.length ? '<b style="color:var(--ok)">✓</b>' : '✗'} 之前已經完成的 ${done.length} 顆塊，${intact === done.length ? '全部都回到原位' : `有 ${done.length - intact} 顆沒回來`}。</p>` : ''}
+        <div class="row"><button class="btn" data-go="again">↺ 從頭再看一次</button>${stage >= 2 && done.length ? '<button class="btn primary" id="coachProtect">看動畫：先移開 → 處理 → 放回</button>' : ''}</div>`;
+    }
+    el.innerHTML = `<div class="coach card"><div class="coach-steps">${PH.map(([k, t], i) => `<button class="${i === idx ? 'on' : i < idx ? 'done' : ''}" data-ph="${k}"><b>${i + 1}</b>${t}</button>`).join('')}
+        <button class="trk ${tracking ? 'on' : ''}" id="coachTrack">${tracking ? '■ 停止追蹤' : '◎ 追蹤一顆塊'}</button></div>
+      <div class="coach-body">${body}</div>${tracking ? `<div class="track-box" id="trackBox">${trackHTML()}</div>` : ''}</div>`;
+    $$('[data-ph]', el).forEach(b => b.onclick = () => gotoPhase(b.dataset.ph));
+    $$('[data-go]', el).forEach(b => b.onclick = () => gotoPhase(b.dataset.go === 'again' ? 'purpose' : b.dataset.go));
+    $('#coachTrack').onclick = toggleTrack;
+    const tr = $('#coachTry'); if (tr) tr.onclick = startTryDemo;
+    const pr = $('#coachProtect'); if (pr) pr.onclick = runProtect;
+    $$('.targets li', el).forEach(li => li.onclick = () => viewer.setFocus([Number(li.dataset.id)]));
+    applyCoachLook(ph);
+  }
+  function gotoPhase(ph) {
+    if (ph === 'check') { player.jump(player.flat.length); return; }
+    coachPhase = ph;
+    if (player.p !== 0) player.jump(0); else renderCoach();
+  }
+  function applyCoachLook(ph) {
+    if (tracking) return;
+    if (ph === 'observe') {
+      viewer.setTints(null);
+      viewer.setPins(CT.observe(demo.cube, demo.step).map(o => ({ id: o.id, text: o.where })));
+    } else if (ph === 'check') {
+      const d = CT.diff(demo.cube, demo.step.moves), map = {};
+      d.changed.forEach(id => { map[id] = 'changed'; }); d.back.forEach(id => { map[id] = 'back'; });
+      viewer.setTints(map); viewer.setPins(null);
+    } else { viewer.setTints(null); viewer.setPins(null); }
+  }
+  /* ===== 追蹤一顆塊 ===== */
+  function toggleTrack() {
+    tracking = !tracking; trackId = null;
+    viewer.setTrail(null); viewer.setPins(null); viewer.setTints(null);
+    viewer.onPick = tracking ? (id => {
+      if (id == null) return;
+      if (demo.cube.typeOf(demo.cube.byId(id)) === 'center') { toast('中心塊不會移動，換一顆試試。'); return; }
+      trackId = id; showTrail();
+    }) : null;
+    renderCoach();
+  }
+  function showTrail() {
+    const moves = demo.step.moves;
+    const tp = CT.trailPoints(demo.cube, moves, trackId, 12), tr = CT.trackPiece(demo.cube, moves, trackId);
+    viewer.setTrail(tp.points, tp.marks);
+    const sc = p => { const m = Math.max(...p.map(Math.abs)) || 1; return p.map(v => v * 2.05 / m); };
+    const pins = [{ pos: sc(tp.points[0]), text: '起點', cls: 'start' }];
+    tr.forEach((t, i) => { if (t.moved) pins.push({ pos: sc(tp.points[tp.marks[i + 1]]), text: String(i + 1), cls: 'num' }); });
+    if (tr.some(t => t.moved)) pins[pins.length - 1] = { pos: sc(tp.points[tp.points.length - 1]), text: '終點', cls: 'end' };
+    viewer.setPins(pins);
+    const map = {}; map[trackId] = 'sel'; viewer.setTints(map);
+    const box = $('#trackBox'); if (box) box.innerHTML = trackHTML();
+  }
+  function trackHTML() {
+    if (trackId == null) return '<p>點 3D 方塊上任何一顆塊（中心以外），會畫出它在這串公式裡的移動路線。</p>';
+    const tr = CT.trackPiece(demo.cube, demo.step.moves, trackId);
+    const nm = C.pieceName(demo.cube.colorsOf(demo.cube.byId(trackId)));
+    const moved = tr.filter(t => t.moved).length;
+    return `<p><b>${esc(nm)}</b>的路線（共 ${tr.length} 下，被帶著走 ${moved} 次；黃色線是路線，綠點是起點、紅點是終點）：</p>
+      <ul class="route"><li>起點「${esc(C.posName(tr[0].from))}」</li>${tr.map((t, i) => `<li class="${t.moved ? '' : 'still'}"><span class="mono">${i + 1}. ${esc(t.move)}</span>　${t.moved ? `→「${esc(C.posName(t.to))}」` : t.turned ? '原地轉了方向' : '不動'}</li>`).join('')}</ul>
+      <p class="dim small">再點另一顆可以換追蹤的塊。</p>`;
+  }
+  /* ===== 動畫：先移開 → 處理 → 放回 ===== */
+  function banner(t, sub, cls) {
+    const b = $('#phaseBanner');
+    if (!t) { b.hidden = true; return; }
+    b.hidden = false; b.className = 'phase-banner ' + (cls || '');
+    b.innerHTML = esc(t) + (sub ? `<small>${esc(sub)}</small>` : '');
+  }
+  function beginAnim() {
+    stopAnim(true); tryMode.stop(true);
+    tracking = false; viewer.onPick = null; viewer.setTrail(null); viewer.setPins(null);
+    animating = true; const token = ++animToken;
+    player.deactivate(); activePlayer = null;
+    viewer.setArrowMove(null); callout.hide(); viewer.setFocus(null);
+    $('#animStop').hidden = false;
+    renderCoach();
+    return token;
+  }
+  function stopAnim(silent) {
+    if (!animating) return;
+    animToken++; animating = false;
+    banner(null); viewer.setTints(null); callout.hide();
+    $('#animStop').hidden = true;
+    if (!silent) { player.activate(); activePlayer = player; renderCoach(); }
+  }
+  async function runProtect() {
+    if (!demo) return;
+    const start = demo.cube, moves = demo.step.moves, completed = CT.completedIds(start, stage);
+    if (!completed.length) return;
+    const token = beginAnim();
+    viewer.setState(start);
+    const base = {}; completed.forEach(id => { base[id] = 'sel'; });
+    viewer.setTints(base);
+    banner(`已經完成的部分：${completed.length} 顆（藍色外框）`, '看好它們：等一下會被暫時移開，最後全部回到原位');
+    await sleep(2400); if (token !== animToken) return;
+    const tl = CT.protectTimeline(start, moves, completed), ever = new Set();
+    for (let i = 0; i < tl.length; i++) {
+      const e = tl[i];
+      callout.show(e.move, `動畫 · ${i + 1}／${tl.length}`);
+      await viewer.play(e.move, { dur: 1000 });
+      if (token !== animToken) return;
+      e.away.forEach(id => ever.add(id));
+      const map = {}; completed.forEach(id => { map[id] = e.away.includes(id) ? 'away' : ever.has(id) ? 'back' : 'sel'; });
+      viewer.setTints(map);
+      if (e.phase === 'away') banner('先移開', `${e.count} 顆已完成的塊被暫時帶走（橘色）`, 'away');
+      else if (e.phase === 'back') banner('放回', e.count ? `有塊回到原位了（綠色），還有 ${e.count} 顆在外面` : '全部回到原位了（綠色）', 'back');
+      else banner('處理', e.count ? `只動到還沒完成的部分，被帶走的 ${e.count} 顆還在等著回來` : '只動到還沒完成的部分，已完成的塊不受影響');
+      await sleep(800); if (token !== animToken) return;
+    }
+    callout.hide();
+    banner(`✓ 已經完成的 ${completed.length} 顆塊全部回到原位`, '所以這串公式不會破壞已經做好的部分', 'back');
+    await sleep(3000); if (token !== animToken) return;
+    stopAnim();
+  }
+  /* ===== 第 1 關：雛菊動畫 ===== */
+  let daisyDemo = null;
+  function getDaisyDemo() {
+    if (daisyDemo) return daisyDemo;
+    const rng = C.mulberry32(20261231);
+    for (let i = 0; i < 300; i++) {
+      const cube = new C.Cube().apply(C.randomScramble(rng, 20));
+      const steps = C.solve(cube).filter(s => s.stage === 1);
+      const nd = steps.filter(s => s.caseKey.startsWith('daisy')).length, nf = steps.filter(s => s.caseKey === 'cross-flip').length;
+      const len = steps.reduce((a, s) => a + s.moves.length, 0);
+      if (nd >= 3 && nf === 4 && len <= 30 && C.solve(cube)[0].stage === 1) { daisyDemo = { cube, steps }; break; }
+    }
+    return daisyDemo;
+  }
+  async function runDaisy() {
+    const dd = getDaisyDemo(); if (!dd) return;
+    const token = beginAnim();
+    viewer.setState(dd.cube); viewer.resetView();
+    const white = dd.cube.cubies.filter(k => dd.cube.typeOf(k) === 'edge' && dd.cube.colorsOf(k).includes('W')).map(k => k.id);
+    const look = () => {
+      const c = viewer.cube, map = {};
+      white.forEach(id => { const k = c.byId(id); map[id] = c.pieceSolved(k) && k.pos[1] === -1 ? 'back' : (k.pos[1] === 1 && c.stickerFacing(k, [0, 1, 0]) === 'W') ? 'sel' : 'away'; });
+      viewer.setTints(map);
+    };
+    look();
+    banner('4 顆白色邊塊（橘色外框）', '先把它們集合到頂層、圍著黃色中心，再一片一片翻到白色那一面');
+    await sleep(2600); if (token !== animToken) return;
+    for (const st of dd.steps) {
+      const nm = C.pieceName(dd.cube.colorsOf(dd.cube.byId(st.focus[0])));
+      if (st.caseKey === 'cross-flip') banner('② 一片一片翻到白色那一面', `${nm}的側面對齊同色中心後轉 F2：白色從朝上變成朝下（綠色外框＝放好了）`, 'back');
+      else banner('① 集合到頂層（圍著黃色中心）', `把${nm}送到頂層、白色朝上（藍色外框＝已經是花瓣）`);
+      for (const mv of st.moves) {
+        callout.show(mv, '雛菊動畫');
+        await viewer.play(mv, { dur: 750 });
+        if (token !== animToken) return;
+        look();
+        await sleep(200);
+      }
+      await sleep(500); if (token !== animToken) return;
+    }
+    callout.hide();
+    viewer.bottomView();
+    banner('✓ 白色十字完成（現在從底下看）', '花瓣先圍著黃色中心集合，翻下去之後就變成白色中心旁邊的十字', 'back');
+    await sleep(3600); if (token !== animToken) return;
+    viewer.resetView();
+    stopAnim();
+  }
+  /* ===== 動手試 ===== */
+  function startTryDemo() {
+    if (!demo) return;
+    stopAnim(true);
+    tracking = false; viewer.onPick = null; viewer.setTrail(null); viewer.setPins(null);
+    player.deactivate(); activePlayer = null;
+    tryMode.start(demo.cube, demo.step.moves, { label: currentDemo || '', onStop: endTry });
+    renderCoach();
+  }
+  function endTry() { player.activate(); activePlayer = player; renderCoach(); }
+
+  /* ===== 小問答 ===== */
+  function shuffled(arr, seed) {
+    const r = C.mulberry32(seed), a = arr.map((v, i) => ({ v, i }));
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  }
+  function renderQuiz() {
+    const qs = CT.QUIZ[stage], st = quizState[stage] = quizState[stage] || {};
+    const passed = progress.passed && progress.passed[stage];
+    const html = qs.map((q, qi) => {
+      const s = st[qi] || {};
+      return `<div class="lq"><p class="lq-q"><b>${qi + 1}.</b> ${fmt(q.q)}</p><div class="lq-opts">${shuffled(q.opts, stage * 31 + qi).map(o => `<button class="btn ${s.right && o.i === 0 ? 'right' : (s.picked || []).includes(o.i) && o.i !== 0 ? 'wrong' : ''}" data-q="${qi}" data-o="${o.i}" ${s.right ? 'disabled' : ''}>${fmt(o.v)}</button>`).join('')}</div>
+        ${s.right ? `<p class="lq-fb ok">✓ 答對了！${fmt(q.why)}</p>` : (s.picked || []).length ? '<p class="lq-fb no">不對喔，再想想看（可以回頭看上面的說明或示範）。</p>' : ''}</div>`;
+    }).join('');
+    const all = qs.every((q, qi) => st[qi] && st[qi].right);
+    $('#lessonQuiz').innerHTML = `<div class="card quiz-card"><div class="label">小問答 · 答對才算完成這一關</div>
+      ${passed && !all ? '<p class="dim small">你之前已經過關了，想複習可以再答一次。</p>' : ''}${html}
+      ${all ? `<p class="lq-pass">✓ 第 ${stage} 關完成！${stage < 7 ? '可以去練習，或進到下一關。' : '七關全部學完了，去「跟著解」或「我的方塊」實際解一次吧！'}</p>` : ''}</div>`;
+    $$('#lessonQuiz [data-q]').forEach(b => b.onclick = () => {
+      const qi = Number(b.dataset.q), oi = Number(b.dataset.o), s = st[qi] = st[qi] || { picked: [] };
+      s.picked = (s.picked || []).concat([oi]);
+      if (oi === 0) s.right = true;
+      if (qs.every((q, k) => st[k] && st[k].right)) { progress.passed = progress.passed || {}; progress.passed[stage] = true; saveProgress(); renderMap(); }
+      renderQuiz();
+    });
+  }
 
   function renderLearn() {
     const L = LESSONS[stage];
@@ -1731,36 +2265,59 @@ document.addEventListener('click', e => { const g = e.target.closest('[data-goto
     $('#lessonLearn').innerHTML = `
       <div class="sec"><div class="sec-label">公式示範 <span class="zh">選一種情況來看</span></div>
         <div class="demo-list">${L.demos.map(([k, name], i) => `<button class="btn ${i === 0 ? 'on' : ''}" data-demo="${k}">${esc(name)}</button>`).join('')}</div>
-        <p class="dim small" style="margin-top:10px"><span class="kb-only">按「下一步」或鍵盤 <kbd>→</kbd> 一次轉一下，<kbd>←</kbd> 倒回，<kbd>R</kbd> 重播。</span><span class="touch-only">用畫面最下面的大按鈕：「下一步」一次轉一下，「上一步」倒回，「重播」再看一次。</span>「循環慢播」會重複慢速播放整段，方便跟著練手感。</p></div>
+        <p class="dim small" style="margin-top:10px">每個示範都用四個步驟教：<b>目的</b>（要把哪顆塊送到哪裡）→ <b>觀察</b>（先找到它）→ <b>動手</b>（一次一下，每一下都有說明）→ <b>檢查</b>（哪些塊變了、哪些回到原位）。<span class="kb-only">鍵盤 <kbd>→</kbd> 下一步、<kbd>←</kbd> 倒回、<kbd>R</kbd> 重播。</span><span class="touch-only">用畫面最下面的大按鈕一步一步來。</span>「循環慢播」會重複慢速播放整段。</p></div>
+      ${L.daisy ? `<div class="sec"><div class="sec-label">為什麼花瓣要先圍著黃色中心？ <span class="zh">新手最常搞混的地方</span></div>
+        <div class="card daisy-card"><ol class="clean">${L.daisy.map(t => `<li>${t.replace(ALG_RE, '<span class="alg-inline">$1</span>')}</li>`).join('')}</ol>
+        <div class="row" style="margin-top:12px"><button class="btn primary" id="daisyAnim">看雛菊動畫：集合到黃色中心 → 一片一片翻下去</button></div></div></div>` : ''}
       <div class="sec"><div class="sec-label">目標 <span class="zh">這一關要完成什麼</span></div>
         <div class="goal">${netSVG(goalFacelets(stage), 17)}<p>${esc(L.goal)}<br><span class="dim small">左圖是完成後的展開圖，灰色代表這時還不用管。</span></p></div></div>
       <div class="sec"><div class="sec-label">怎麼辨認 <span class="zh">現在是哪種情況、方塊怎麼拿</span></div>
         <ul class="clean">${L.recog.map(t => `<li>${fmt(t)}</li>`).join('')}</ul>${cases}</div>
-      <div class="sec"><div class="sec-label">為什麼 <span class="zh">這串公式在做什麼</span></div><p>${fmt(L.why)}</p></div>
+      <div class="sec"><div class="sec-label">為什麼 <span class="zh">這串公式在做什麼</span></div><p>${fmt(L.why)}</p>
+        <div class="metaphor"><b>生活比喻：</b>${fmt(CT.METAPHOR[stage])}</div>
+        ${stage >= 2 ? '<div class="row" style="margin-top:12px"><button class="btn" id="protectAnim">看動畫：為什麼不會破壞已完成的部分（先移開 → 處理 → 放回）</button></div>' : ''}</div>
+      <div class="sec" id="lessonQuiz"></div>
       <div class="row" style="margin-top:26px"><button class="btn primary" id="toPractice">去練習這一關 →</button></div>`;
     $$('#lessonLearn [data-demo]').forEach(b => b.onclick = () => {
       $$('#lessonLearn [data-demo]').forEach(x => x.classList.toggle('on', x === b));
+      resetExtras();
+      if (!player.active) { player.activate(); activePlayer = player; }
       loadDemo(L.demos.find(d => d[0] === b.dataset.demo));
     });
+    const da = $('#daisyAnim'); if (da) da.onclick = () => { $('#panel').scrollTop = 0; runDaisy(); };
+    const pa = $('#protectAnim'); if (pa) pa.onclick = () => { $('#panel').scrollTop = 0; runProtect(); };
     $('#toPractice').onclick = () => { setTab('practice'); $('#panel').scrollTop = 0; };
+    renderQuiz();
   }
-  function loadDemo(demo) {
-    const d = getDemo(stage, demo[0]);
-    currentDemo = '示範：' + demo[1];
-    if (!d) { player.load(new C.Cube(), [], { emptyText: '找不到這個情況的示範。' }); return; }
+  $('#animStop').onclick = () => { stopAnim(); viewer.resetView(); };
+  function loadDemo(dm) {
+    const d = getDemo(stage, dm[0]);
+    currentDemo = '示範：' + dm[1];
+    coachPhase = 'purpose';
+    if (!d) { demo = null; player.load(new C.Cube(), [], { emptyText: '找不到這個情況的示範。' }); renderCoach(); return; }
+    demo = { cube: d.cube, step: d.step, name: dm[1] };
     player.hideHints = false;
     player.load(d.cube, [d.step]);
+    renderCoach();
   }
 
   function renderPractice() {
     $('#lessonPractice').innerHTML = `
-      <div class="row"><button class="btn primary" id="pNew">產生新的練習題</button><button class="btn" id="pHint">提示</button><button class="btn" id="pReveal">看解答</button><button class="btn" id="pDone">我完成了 ✓</button></div>
+      <div class="row"><button class="btn primary" id="pNew">產生新的練習題</button><button class="btn" id="pTry">自己動手試（點方塊的面來轉）</button><button class="btn" id="pHint">提示</button><button class="btn" id="pReveal">看解答</button><button class="btn" id="pDone">我完成了 ✓</button></div>
       <div class="card" style="margin-top:16px" id="pInfo"></div>
-      <div class="note">練習題是「前面幾關都完成、只差這一關」的狀態。先在畫面上看懂情況，想想要怎麼轉，再按「看解答」對答案。</div>`;
-    $('#pNew').onclick = newPractice;
+      <div class="note">練習題是「前面幾關都完成、只差這一關」的狀態。先在畫面上看懂情況，想想要怎麼轉；可以按「自己動手試」直接點 3D 方塊轉轉看，程式會告訴你每一下對不對。</div>`;
+    $('#pNew').onclick = () => { tryMode.stop(true); newPractice(); };
+    $('#pTry').onclick = () => {
+      if (!practice) return;
+      const moves = [].concat(...practice.steps.map(s => s.moves));
+      player.deactivate(); activePlayer = null;
+      tryMode.start(practice.cube, moves, { label: '練習題（' + moves.length + ' 下）', onStop: () => { player.activate(); activePlayer = player; },
+        onDone: () => { if (!practice.counted) { practice.counted = true; addPractice(stage); renderMap(); renderPracticeInfo(); } } });
+      $('#panel').scrollTop = 0;
+    };
     $('#pHint').onclick = () => { if (!practice) return; practice.hintShown = true; renderPracticeInfo(); viewer.setFocus(practice.steps[0].focus); };
-    $('#pReveal').onclick = () => { if (!practice) return; practice.revealed = true; showPracticeInPlayer(); renderPracticeInfo(); };
-    $('#pDone').onclick = () => { if (practice && !practice.counted) { practice.counted = true; addPractice(stage); renderMap(); } newPractice(); };
+    $('#pReveal').onclick = () => { if (!practice) return; tryMode.stop(true); practice.revealed = true; if (!player.active) { player.activate(); activePlayer = player; } showPracticeInPlayer(); renderPracticeInfo(); };
+    $('#pDone').onclick = () => { if (practice && !practice.counted) { practice.counted = true; addPractice(stage); renderMap(); } tryMode.stop(true); if (!player.active) { player.activate(); activePlayer = player; } newPractice(); };
   }
   function newPractice() {
     const p = C.genPractice(stage);
@@ -1774,7 +2331,7 @@ document.addEventListener('click', e => { const g = e.target.closest('[data-goto
       player.hideHints = false;
       player.load(practice.cube, practice.steps);
     } else {
-      player.load(practice.cube, [], { emptyText: '先自己想想看：現在是什麼情況？要怎麼拿、轉哪一下？想好了再按「看解答」。' });
+      player.load(practice.cube, [], { emptyText: '先自己想想看：現在是什麼情況？要怎麼拿、轉哪一下？想好了可以「自己動手試」，或按「看解答」。' });
     }
   }
   function renderPracticeInfo() {
@@ -1788,18 +2345,21 @@ document.addEventListener('click', e => { const g = e.target.closest('[data-goto
   }
 
   pages.lessons = {
-    enter() { player.activate(); if (!player.steps.length && !practice) setStage(stage); else { renderMap(); setHudState('STAGE 0' + stage); } activePlayer = player; },
-    leave() { player.deactivate(); activePlayer = null; }
+    player,
+    enter() { player.activate(); activePlayer = player; if (!player.steps.length && !practice) setStage(stage); else { renderMap(); setHudState('STAGE 0' + stage); renderCoach(); } },
+    leave() { resetExtras(); player.deactivate(); activePlayer = null; }
   };
-  pages.lessons.player = player;
-  pages.lessons.setStage = setStage;
-  pages.lessons.init = () => setStage(stage);
+  Object.assign(pages.lessons, {
+    setStage, setTab, tryMode, runProtect, runDaisy, gotoPhase,
+    init: () => setStage(stage), isAnimating: () => animating, getDemo: () => demo
+  });
 })();
 
 /* ---------- 跟著解 ---------- */
 (function () {
   let scramble = [];
   const player = new Player(viewer, $('#followPlayer'), {
+    notes: true,
     meta: step => step.stage === 'S' ? '<span class="zh">打亂</span>' : step.stage === 0 ? '<span class="zh">準備</span>' : `<span class="zh">第 ${step.stage} 關 · ${STAGE_TITLES[step.stage]}</span>`,
     doneText: '🎉 完成了！六面都還原了。',
     onChange: () => renderStrip(),
@@ -1968,6 +2528,7 @@ function renderStageStrip(el, pl, withScramble) {
   let active = false;
 
   const player = new Player(viewer, $('#myPlayer'), {
+    notes: true,
     meta: step => `<span class="zh">第 ${step.stage} 關 · ${STAGE_TITLES[step.stage]}</span>`,
     doneText: '🎉 完成了！你手上的方塊六面都還原了。',
     focus: (step, pl) => { const it = stageIntro(pl); return it ? it.focus : undefined; },
