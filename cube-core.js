@@ -680,12 +680,38 @@ function findDemo(stage, caseKey) {
   return null;
 }
 
+/* ========== 白話位置 ==========
+ * 用「黃色朝上、綠色朝前」的拿法描述位置，例如「右前上的角」「頂層前面的邊」 */
+var DIR_NAME = { U: '朝上', D: '朝下', R: '朝右', L: '朝左', F: '朝前（朝向你）', B: '朝後' };
+var SIDE_WORD = { R: '右', L: '左', F: '前', B: '後', U: '上', D: '下' };
+function dirName(n) { return DIR_NAME[faceOf(n)]; }
+function posName(p) {
+  var n = Math.abs(p[0]) + Math.abs(p[1]) + Math.abs(p[2]);
+  var x = p[0] > 0 ? '右' : '左', y = p[1] > 0 ? '上' : '下', z = p[2] > 0 ? '前' : '後';
+  if (n === 3) return x + z + y + '的角';
+  if (n === 1) return FACE_NAME[faceOf(p)] + '中心';
+  if (p[1] !== 0) {
+    var layer = p[1] > 0 ? '頂層' : '底層';
+    var side = p[2] > 0 ? '前面' : p[2] < 0 ? '後面' : p[0] > 0 ? '右邊' : '左邊';
+    return layer + side + '的邊';
+  }
+  return '中層' + x + z + '的邊';
+}
+/* 一顆塊的名字，例如「白綠邊塊」「白綠紅角塊」（白、黃排前面） */
+var COLOR_ORDER = ['W', 'Y', 'G', 'B', 'R', 'O'];
+function pieceName(colors) {
+  var cs = colors.slice().sort(function (a, b) { return COLOR_ORDER.indexOf(a) - COLOR_ORDER.indexOf(b); });
+  var t = cs.length === 2 ? '邊塊' : cs.length === 3 ? '角塊' : '中心塊';
+  return cs.map(function (c) { return COLOR_NAME[c]; }).join('') + t;
+}
+
 root.CubeCore = {
   FACE_KEYS: FACE_KEYS, NORMAL: NORMAL, HOME_COLOR: HOME_COLOR, COLOR_NAME: COLOR_NAME, FACE_NAME: FACE_NAME, MOVE_DEF: MOVE_DEF,
   STAGE_TITLES: STAGE_TITLES, ALG: ALG, ALG_GROUPS: ALG_GROUPS, U_EDGES: U_EDGES, U_CORNERS: U_CORNERS,
   Cube: Cube, parseMove: parseMove, parseAlg: parseAlg, moveStr: moveStr, invertMove: invertMove, invertAlg: invertAlg,
   isRotation: isRotation, simplify: simplify, turns: turns, rotMat: rotMat, mvec: mvec, faceOf: faceOf,
   randomScramble: randomScramble, mulberry32: mulberry32, stripRotations: stripRotations,
-  solve: solve, stageCheck: stageCheck, stageDone: stageDone, currentStage: currentStage, genPractice: genPractice, findDemo: findDemo
+  solve: solve, stageCheck: stageCheck, stageDone: stageDone, currentStage: currentStage, genPractice: genPractice, findDemo: findDemo,
+  FACE_GRID: FACE_GRID, I3: I3, mmul: mmul, mT: mT, veq: veq, posName: posName, dirName: dirName, pieceName: pieceName, SIDE_WORD: SIDE_WORD
 };
 })(typeof window !== 'undefined' ? window : globalThis);
