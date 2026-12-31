@@ -1,11 +1,12 @@
 /* 離線快取：第一次開過之後，沒有網路也能用。
  * 每次部署前執行 node tools/stamp-sw.mjs 更新 VERSION，手機才會偵測到新版本。 */
-const VERSION = '5072a3116ef8';
+const VERSION = '14cc3105be3d';
 const CACHE = 'cubelab-' + VERSION;
 const APP_FILES = [
   './',
   'index.html',
   'cube-core.js',
+  'cube-input.js',
   'manifest.webmanifest',
   'icons/icon.svg',
   'icons/icon-180.png',

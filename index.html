@@ -259,6 +259,83 @@ textarea:focus { outline: 1px solid var(--accent); }
 .modal .opt b { display: block; font-size: 22px; }
 .modal .opt span { color: var(--text2); font-size: 17px; }
 
+/* ---------- 我的方塊 ---------- */
+.hold-tip { display: flex; gap: 16px; align-items: center; border: 1px solid rgba(255,181,71,.5); background: rgba(255,181,71,.06); padding: 12px 16px; margin: 4px 0 6px; }
+.hold-tip svg { flex: none; }
+.palette { display: flex; flex-wrap: wrap; gap: 8px; }
+.pc { width: 82px; min-height: 70px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: #0b1118; border: 2px solid var(--line2); cursor: pointer; color: var(--text2); font-size: 15px; padding: 6px 4px; }
+.pc .sw { width: 34px; height: 34px; border-radius: 6px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.35); }
+.pc .sw.erase { background: repeating-linear-gradient(45deg, #2a3440 0 5px, #1a222c 5px 10px); }
+.pc .cnt { font-family: var(--mono); font-size: 13px; color: var(--dim); }
+.pc .cnt.full { color: var(--ok); } .pc .cnt.over { color: var(--bad); }
+.pc.on { border-color: var(--accent); background: var(--accent-bg); color: #fff; box-shadow: 0 0 14px rgba(63,224,255,.3); }
+.face-tabs { display: none; }
+.face-guide { margin: 14px 0 10px; padding: 10px 14px; border-left: 3px solid var(--accent); background: rgba(63,224,255,.05); font-size: 18px; color: var(--text2); }
+.face-guide b { color: #fff; }
+.face-edit { display: none; }
+.net-edit { display: grid; grid-template-columns: repeat(4, max-content); gap: 26px 8px; margin-top: 6px; }
+.nface { display: grid; grid-template-columns: repeat(3, 40px); gap: 3px; padding: 4px; border: 2px solid transparent; position: relative; }
+.nface.on { border-color: var(--accent); background: rgba(63,224,255,.06); }
+.nface .fl { position: absolute; top: -20px; left: 4px; font-size: 13px; color: var(--dim); white-space: nowrap; }
+.nface[data-f=U] { grid-column: 2; margin-top: 16px; } .nface[data-f=L] { grid-column: 1; grid-row: 2; }
+.nface[data-f=F] { grid-column: 2; grid-row: 2; } .nface[data-f=R] { grid-column: 3; grid-row: 2; }
+.nface[data-f=B] { grid-column: 4; grid-row: 2; } .nface[data-f=D] { grid-column: 2; grid-row: 3; }
+.nface[data-f=D] .fl { top: auto; bottom: -20px; }
+.nc, .fc { border: 0; border-radius: 6px; padding: 0; cursor: pointer; position: relative; box-shadow: inset 0 0 0 1px rgba(0,0,0,.35); }
+.nc { width: 40px; height: 40px; }
+.nc.empty, .fc.empty { background: #1a222c !important; box-shadow: inset 0 0 0 2px #2c3846; }
+.nc.center::after, .fc.center::after { content: "固定"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 11px; color: rgba(0,0,0,.55); font-weight: 700; }
+.nc.bad, .fc.bad { outline: 3px solid var(--bad); outline-offset: 1px; z-index: 1; }
+.net-wrap { margin-top: 26px; }
+.my-errors { margin-top: 18px; border: 1px solid rgba(255,107,122,.6); background: rgba(255,107,122,.06); padding: 14px 18px; }
+.my-errors h3 { color: var(--bad); }
+.my-errors li { margin: 8px 0; color: var(--text2); }
+.my-errors li b { color: #fff; }
+.my-info { margin-top: 16px; border: 1px solid var(--accent-line); background: var(--accent-bg); padding: 12px 16px; color: var(--text2); }
+.intro-card { border-color: var(--accent-line); }
+.intro-card h3 { margin-top: 10px; color: var(--accent2); font-size: 19px; }
+.targets { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 6px; }
+.targets li { border: 1px solid var(--line2); padding: 8px 12px; cursor: pointer; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; font-size: 17px; }
+.targets li:hover, .targets li.on { border-color: var(--accent); background: var(--accent-bg); }
+.targets .pn { font-weight: 700; color: #fff; }
+.targets .st { margin-left: auto; font-size: 15px; }
+.targets .st.ok { color: var(--ok); } .targets .st.todo { color: var(--warn); }
+.toast { position: fixed; left: 50%; bottom: 110px; transform: translateX(-50%); z-index: 70; background: #111b26; border: 1px solid var(--warn); color: var(--warn); padding: 10px 18px; font-size: 17px; pointer-events: none; max-width: calc(100vw - 30px); }
+.toast[hidden] { display: none; }
+@media (max-width: 820px) {
+  .hold-tip { gap: 10px; padding: 10px 12px; }
+  .hold-tip svg { width: 44px; height: 44px; }
+  .palette { gap: 5px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .pc { width: auto; min-height: 64px; font-size: 13px; padding: 4px 2px; }
+  .pc .sw { width: 28px; height: 28px; }
+  .pc .cnt { font-size: 11px; }
+  .face-tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; margin-top: 14px; }
+  .face-tabs button { min-height: 50px; background: #0b1118; border: 2px solid var(--line2); color: var(--text2); font-size: 15px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 2px; }
+  .face-tabs button i { width: 14px; height: 14px; border-radius: 3px; display: block; }
+  .face-tabs button .ct { font-family: var(--mono); font-size: 10px; color: var(--dim); }
+  .face-tabs button.on { border-color: var(--accent); color: #fff; background: var(--accent-bg); }
+  .face-tabs button.done .ct { color: var(--ok); }
+  .face-guide { font-size: 15px; padding: 8px 12px; margin: 10px 0 8px; }
+  .face-edit { display: block; }
+  .face-edit .fgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: min(100%, 320px); margin: 0 auto; }
+  .face-edit .fc { aspect-ratio: 1; width: 100%; border-radius: 10px; }
+  .face-edit .fc.center::after { font-size: 14px; }
+  .face-edit .fnav { display: flex; gap: 8px; margin-top: 10px; justify-content: space-between; }
+  .face-edit .fnav .btn { flex: 1; }
+  .net-wrap { margin-top: 30px; }
+  .net-edit { gap: 4px; }
+  .nface { grid-template-columns: repeat(3, 17px); gap: 2px; padding: 2px; }
+  .nc { width: 17px; height: 17px; border-radius: 3px; }
+  .nc.center::after { content: ""; }
+  .nface .fl { font-size: 11px; top: -17px; }
+  .net-edit { row-gap: 20px; }
+  .nface[data-f=D] .fl { bottom: -17px; }
+  .nface[data-f=U] { margin-top: 12px; }
+  .net-note::before { content: "小展開圖：點一下可以切換到那一面。"; }
+  .targets li { font-size: 15px; padding: 8px 10px; }
+  .toast { bottom: 100px; font-size: 15px; }
+}
+
 /* ---------- 新版本提示 ---------- */
 .update-bar { position: fixed; left: 50%; top: 12px; transform: translateX(-50%); z-index: 60; display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 18px; background: #0c1620; border: 1px solid var(--accent); box-shadow: 0 8px 30px rgba(0,0,0,.6); font-size: 17px; max-width: calc(100vw - 24px); }
 .update-bar[hidden] { display: none; }
@@ -435,8 +512,9 @@ button, .tok, .snode { touch-action: manipulation; }
       <button data-page="notation">符號教學<span class="n">01</span></button>
       <button data-page="lessons">七關教學<span class="n">02</span></button>
       <button data-page="follow">跟著解<span class="n">03</span></button>
-      <button data-page="timer">計時器<span class="n">04</span></button>
-      <button data-page="sheet">公式小抄<span class="n">05</span></button>
+      <button data-page="mycube">我的方塊<span class="n">04</span></button>
+      <button data-page="timer">計時器<span class="n">05</span></button>
+      <button data-page="sheet">公式小抄<span class="n">06</span></button>
     </nav>
     <button class="btn small gear" id="btnSettings" aria-label="設定">⚙</button>
     <div class="settings" id="settings">
@@ -564,6 +642,41 @@ button, .tok, .snode { touch-action: manipulation; }
         <div class="card dim small" id="followNotice" hidden></div>
       </section>
 
+      <!-- ========== 我的方塊 ========== -->
+      <section class="page" id="page-mycube">
+        <div class="eyebrow">輸入我的方塊 · MY CUBE</div>
+        <div id="myInput">
+          <h1>把手上方塊的顏色塗上來</h1>
+          <div class="hold-tip">
+            <svg width="58" height="58" viewBox="0 0 60 60" aria-hidden="true"><polygon points="30,4 56,17 30,30 4,17" fill="#ffd21a"/><polygon points="4,17 30,30 30,57 4,44" fill="#10b357"/><polygon points="56,17 30,30 30,57 56,44" fill="#d8233b"/><g stroke="#05070b" stroke-width="1.6" fill="none"><polygon points="30,4 56,17 30,30 4,17"/><polygon points="4,17 30,30 30,57 4,44"/><polygon points="56,17 30,30 30,57 56,44"/></g><text x="30" y="20" font-size="9" text-anchor="middle" fill="#05070b" font-family="sans-serif" font-weight="700">上</text><text x="17" y="41" font-size="9" text-anchor="middle" fill="#fff" font-family="sans-serif" font-weight="700">前</text></svg>
+            <div><b>拿法：黃色中心朝上、綠色中心朝前</b>（白色在下、紅色在右）。<br><span class="dim small">中心塊固定不能改。每一面先找到它的中心，照下面的說明轉過來看，再一格一格塗。塗完一面記得轉回原本的拿法。</span></div>
+          </div>
+          <div class="sec-label" style="margin-top:14px">選顏色 <span class="zh">再點格子上色</span></div>
+          <div class="palette" id="palette"></div>
+          <div class="face-tabs" id="faceTabs"></div>
+          <div class="face-guide" id="faceGuide"></div>
+          <div class="face-edit" id="faceEdit"></div>
+          <div class="net-wrap"><div class="net-edit" id="netEdit"></div><p class="dim small net-note"></p></div>
+          <div class="row" style="margin-top:16px">
+            <button class="btn primary big" id="myCheck">檢查並開始復原 →</button>
+            <button class="btn" id="myClear">清除重塗</button>
+            <button class="btn" id="mySolved">先填完成狀態</button>
+          </div>
+          <div id="myErrors"></div>
+        </div>
+        <div id="mySolve" hidden>
+          <div class="strip" id="myStrip"></div>
+          <div id="myNotice" class="card small" hidden></div>
+          <div id="myIntro"></div>
+          <div id="myPlayer"></div>
+          <div class="row no-print" style="margin-bottom:18px">
+            <button class="btn warn" id="myDiff">手上的方塊跟畫面不一樣</button>
+            <button class="btn" id="myNew">輸入另一顆方塊</button>
+          </div>
+          <p class="dim small">進度會自動存在這台裝置上，關掉網頁、下次打開「我的方塊」可以接著做。</p>
+        </div>
+      </section>
+
       <!-- ========== 計時器 ========== -->
       <section class="page" id="page-timer">
         <div class="eyebrow">計時器 · TIMER</div>
@@ -607,6 +720,8 @@ button, .tok, .snode { touch-action: manipulation; }
   <button class="btn small" id="updateLater">稍後</button>
 </div>
 
+<div class="toast" id="toast" hidden></div>
+
 <div class="modal-bg" id="messedModal">
   <div class="modal">
     <div class="eyebrow">我轉亂了</div>
@@ -618,6 +733,7 @@ button, .tok, .snode { touch-action: manipulation; }
 </div>
 
 <script src="cube-core.js"></script>
+<script src="cube-input.js"></script>
 
 <script>
 /* three.js 從 CDN 載入，若 10 秒內沒有完成就顯示錯誤訊息 */
@@ -631,6 +747,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const C = window.CubeCore;
+const CI = window.CubeInput;
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
@@ -702,6 +819,10 @@ const PLANE_BASIS = [ // u × v = 軸
 ];
 const DEFAULT_CAM = new THREE.Vector3(6.9, 5.6, 9.2);
 const BOTTOM_CAM = new THREE.Vector3(6.9, -6.4, 8.6);
+const FACE_CAM = {
+  F: new THREE.Vector3(3.2, 3.6, 11.5), R: new THREE.Vector3(11.5, 3.6, -3.2), B: new THREE.Vector3(-3.2, 3.6, -11.5),
+  L: new THREE.Vector3(-11.5, 3.6, 3.2), U: new THREE.Vector3(0.01, 12.6, 3.4), D: new THREE.Vector3(0.01, -12.6, 3.4)
+};
 
 class Viewer {
   constructor(host) {
@@ -736,6 +857,8 @@ class Viewer {
     this.bodyDimMat = new THREE.MeshStandardMaterial({ color: 0x07080a, roughness: 0.6, metalness: 0.1 });
     this.glowGeo = new RoundedBoxGeometry(1.1, 1.1, 1.1, 3, 0.16);
     this.glowMat = new THREE.MeshBasicMaterial({ color: 0x3fe0ff, transparent: true, opacity: 0.42, side: THREE.BackSide, depthWrite: false, toneMapped: false });
+    this.alertMat = new THREE.MeshBasicMaterial({ color: 0xff3048, transparent: true, opacity: 0.75, side: THREE.BackSide, depthWrite: false, toneMapped: false });
+    this.greyColor = new THREE.Color('#3a4350');
     this.stickerGeo = new THREE.ExtrudeGeometry(roundedRectShape(0.8, 0.13), { depth: 0.012, bevelEnabled: true, bevelThickness: 0.008, bevelSize: 0.012, bevelSegments: 2, curveSegments: 6 });
     this.meshes = this.cube.cubies.map(k => this.buildCubie(k));
     this.syncAll();
@@ -757,7 +880,9 @@ class Viewer {
       const moved = Math.hypot(e.clientX - down[0], e.clientY - down[1]);
       const tol = down[2] === 'touch' ? 12 : 5;
       down = null;
-      if (moved < tol && this.onPick) this.onPick(this.pick(e.clientX, e.clientY));
+      if (moved >= tol) return;
+      if (this.onPickSticker) this.onPickSticker(this.pickSticker(e.clientX, e.clientY));
+      else if (this.onPick) this.onPick(this.pick(e.clientX, e.clientY));
     });
     new ResizeObserver(() => this.resize()).observe(host);
     this.resetView();
@@ -786,6 +911,8 @@ class Viewer {
       m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), n);
       m.position.copy(n.clone().multiplyScalar(0.475));
       m.userData.base = base;
+      m.userData.orig = base.clone();
+      m.userData.face = face;
       g.add(m);
       g.userData.stickers.push(m);
     }
@@ -843,7 +970,7 @@ class Viewer {
     this.fireIdle();
   }
   fireIdle() { const cbs = this.idleCbs; this.idleCbs = []; cbs.forEach(f => f()); }
-  setState(cube) { this.flush(); this.cube = cube.clone(); this.syncAll(); }
+  setState(cube) { this.flush(); this.clearPaint(); this.cube = cube.clone(); this.syncAll(); }
   tick(now) {
     if (!this.anim && this.queue.length) this.startNext(now);
     if (this.anim) {
@@ -863,8 +990,11 @@ class Viewer {
   }
   /* ----- 高亮 ----- */
   setFocus(ids) { this.focusIds = ids && ids.length ? ids.slice() : null; this.applyLook(); }
+  /* 紅色外框標出有問題的塊（不受「高亮目標塊」設定影響） */
+  setAlert(ids) { this.alertIds = ids && ids.length ? ids.slice() : null; this.applyLook(); }
   applyLook() {
     const on = settings.focus && this.focusIds;
+    const alert = this.alertIds;
     this.meshes.forEach((g, id) => {
       const f = !on || this.focusIds.indexOf(id) >= 0;
       g.userData.stickers.forEach(s => {
@@ -875,7 +1005,9 @@ class Viewer {
         s.material.envMapIntensity = f ? 1 : 0.15;
       });
       g.userData.body.material = f ? this.bodyMat : this.bodyDimMat;
-      g.userData.glow.visible = !!(on && f);
+      const bad = !!(alert && alert.indexOf(id) >= 0);
+      g.userData.glow.material = bad ? this.alertMat : this.glowMat;
+      g.userData.glow.visible = bad || !!(on && f);
     });
     this.dirty = true;
   }
@@ -920,6 +1052,58 @@ class Viewer {
     this.arrowGroup = g;
     this.scene.add(g);
   }
+  /* 塗色模式：方塊停在完成狀態的位置，每格貼紙顯示輸入的顏色（null 顯示灰色） */
+  setPaint(fl) {
+    this.flush();
+    if (!this.painting) { this.cube = new C.Cube(); this.syncAll(); }
+    this.painting = true;
+    this.meshes.forEach((g, id) => {
+      const k = this.cube.byId(id);
+      g.userData.stickers.forEach(st => {
+        const c = fl[st.userData.face][CI.cellIndex(st.userData.face, k.home)];
+        st.userData.base = c ? new THREE.Color(COLOR_HEX[c]) : this.greyColor;
+      });
+    });
+    this.applyLook();
+  }
+  clearPaint() {
+    if (!this.painting) return;
+    this.painting = false;
+    this.meshes.forEach(g => g.userData.stickers.forEach(st => { st.userData.base = st.userData.orig; }));
+    this.applyLook();
+  }
+  /* 點到哪一格貼紙：回傳 { id, face, idx }（只在塗色模式下有 face、idx） */
+  pickSticker(x, y) {
+    const rect = this.renderer.domElement.getBoundingClientRect();
+    const ndc = new THREE.Vector2(((x - rect.left) / rect.width) * 2 - 1, -((y - rect.top) / rect.height) * 2 + 1);
+    this.raycaster.setFromCamera(ndc, this.camera);
+    if (this.painting) {
+      /* 塗色模式方塊不會動：直接算視線先碰到外表的哪一面、哪一格（點到貼紙間的縫也算） */
+      const o = this.raycaster.ray.origin, d = this.raycaster.ray.direction, O = [o.x, o.y, o.z], D = [d.x, d.y, d.z];
+      let best = null;
+      for (let ax = 0; ax < 3; ax++) for (const sg of [1, -1]) {
+        if (D[ax] * sg >= 0) continue;
+        const t = (sg * 1.5 - O[ax]) / D[ax];
+        const P = [0, 1, 2].map(i => O[i] + D[i] * t);
+        if (t <= 0 || [0, 1, 2].some(i => i !== ax && Math.abs(P[i]) > 1.5)) continue;
+        if (!best || t < best.t) {
+          const pos = P.map((v, i) => i === ax ? sg : v < -0.5 ? -1 : v > 0.5 ? 1 : 0);
+          const nv = [0, 0, 0]; nv[ax] = sg;
+          best = { t, face: C.faceOf(nv), pos };
+        }
+      }
+      if (!best) return null;
+      return { id: this.cube.at(best.pos).id, face: best.face, idx: CI.cellIndex(best.face, best.pos) };
+    }
+    const hits = this.raycaster.intersectObjects(this.meshes, true).filter(h => h.object.visible && h.object !== h.object.parent.userData.glow);
+    if (!hits.length) return null;
+    const o = hits[0].object, g = o.parent;
+    if (o.userData.face === undefined) return { id: g.userData.id, face: null, idx: null };
+    const k = this.cube.byId(g.userData.id);
+    return { id: g.userData.id, face: o.userData.face, idx: CI.cellIndex(o.userData.face, k.home) };
+  }
+  /* 把視角轉到正對某一面（輸入顏色時用） */
+  viewFace(f) { this.setCam(FACE_CAM[f]); }
   pick(x, y) {
     const rect = this.renderer.domElement.getBoundingClientRect();
     const ndc = new THREE.Vector2(((x - rect.left) / rect.width) * 2 - 1, -((y - rect.top) / rect.height) * 2 + 1);
@@ -1120,7 +1304,8 @@ class Player {
     if (!this.active) return;
     const f = this.flat[this.p];
     const step = this.steps[this.cur];
-    this.v.setFocus(step && !(this.atEnd && !this.looping) ? step.focus : null);
+    const fx = this.opts.focus ? this.opts.focus(step, this) : undefined;
+    this.v.setFocus(fx !== undefined ? fx : (step && !(this.atEnd && !this.looping) ? step.focus : null));
     if (this.hideHints) { this.v.setArrowMove(null); callout.hide(); return; }
     this.v.setArrowMove(f ? f.m : null);
     if (f) callout.show(f.m, this.looping ? '循環慢播 · LOOP' : this.previewing ? '預覽 · PREVIEW' : '下一動 · NEXT');
@@ -1340,6 +1525,9 @@ function showPage(name) {
   document.body.classList.toggle('full', name === 'timer' || name === 'sheet');
   document.body.classList.toggle('has-bar', !!pages[name].player);
   viewer.onPick = null;
+  viewer.onPickSticker = null;
+  viewer.setAlert(null);
+  viewer.clearPaint();
   viewer.setArrowMove(null);
   viewer.setFocus(null);
   callout.hide();
@@ -1684,6 +1872,280 @@ document.addEventListener('click', e => { const g = e.target.closest('[data-goto
   const saved = loadJSON('cubelab.v1.scramble', null);
   const ok = Array.isArray(saved) && saved.length && !C.parseAlg(saved.join(' ')).error;
   setScramble(ok ? saved : C.randomScramble());
+})();
+
+/* ---------- 我的方塊：輸入手上方塊的顏色，從這個狀態帶著復原 ---------- */
+let toastTimer = 0;
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.hidden = false;
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.hidden = true; }, 2200);
+}
+/* 每一關開始前：這一關要找哪些塊、它們現在在哪裡 */
+const STAGE_FIND = {
+  1: '先找出 4 顆「白色邊塊」（白色加上另一個顏色的兩色塊）。這一關要先把它們送到頂層、白色朝上，圍在黃色中心旁邊（雛菊），再一片一片翻到底下。',
+  2: '找 4 顆「白色角塊」（白色加上兩個顏色的三色塊）。每一顆的家，在它另外兩個顏色的中心中間的那個底角。',
+  3: '找 4 顆「中層邊塊」：沒有白色、也沒有黃色的邊塊。它們要放進中間那一層。',
+  4: '看頂層 4 顆邊塊的黃色朝哪裡。目標是 4 顆都黃色朝上（角先不管）。',
+  5: '看頂層 4 個角的黃色朝哪裡。目標是 4 個角也都黃色朝上，頂面全黃。',
+  6: '看頂層 4 個角的側面顏色。目標是每個角都回到對的位置（側面跟中心同色）。',
+  7: '最後 4 顆頂層邊塊。換到對的位置，六面就全部完成了。'
+};
+function stageTargets(n, cube) {
+  const T = k => cube.typeOf(k), cs = k => cube.colorsOf(k), has = (k, c) => cs(k).indexOf(c) >= 0;
+  const facing = (k, c) => { const s = cube.stickers(k).find(x => x.color === c); return s ? c === 'W' ? '白色' + C.dirName(s.normal) : '黃色' + C.dirName(s.normal) : ''; };
+  let list, detail, done;
+  switch (n) {
+    case 1: list = cube.cubies.filter(k => T(k) === 'edge' && has(k, 'W')); detail = k => facing(k, 'W'); done = k => cube.pieceSolved(k); break;
+    case 2: list = cube.cubies.filter(k => T(k) === 'corner' && has(k, 'W')); detail = k => facing(k, 'W'); done = k => cube.pieceSolved(k); break;
+    case 3: list = cube.cubies.filter(k => T(k) === 'edge' && !has(k, 'W') && !has(k, 'Y')); detail = () => ''; done = k => cube.pieceSolved(k); break;
+    case 4: list = cube.cubies.filter(k => T(k) === 'edge' && has(k, 'Y')); detail = k => facing(k, 'Y'); done = k => cube.stickerFacing(k, [0, 1, 0]) === 'Y'; break;
+    case 5: list = cube.cubies.filter(k => T(k) === 'corner' && has(k, 'Y')); detail = k => facing(k, 'Y'); done = k => cube.stickerFacing(k, [0, 1, 0]) === 'Y'; break;
+    case 6: list = cube.cubies.filter(k => T(k) === 'corner' && has(k, 'Y')); detail = () => ''; done = k => cube.pieceSolved(k); break;
+    default: list = cube.cubies.filter(k => T(k) === 'edge' && has(k, 'Y')); detail = () => ''; done = k => cube.pieceSolved(k);
+  }
+  return list.map(k => ({ id: k.id, name: C.pieceName(cs(k)), where: C.posName(k.pos), detail: detail(k), done: done(k) }));
+}
+/* 播放器停在某一關的開頭時，回傳這一關的開場資訊 */
+function stageIntro(pl) {
+  if (!pl.flat.length || pl.atEnd || pl.looping || pl.previewing) return null;
+  const si = pl.cur;
+  if (si < 0 || pl.p !== pl.stepStart[si]) return null;
+  const st = pl.steps[si];
+  if (typeof st.stage !== 'number' || st.stage < 1) return null;
+  let prev = 0;
+  for (let i = si - 1; i >= 0; i--) if (typeof pl.steps[i].stage === 'number') { prev = pl.steps[i].stage; break; }
+  if (prev === st.stage) return null;
+  const cube = pl.stateAt(pl.p);
+  const targets = stageTargets(st.stage, cube);
+  const skipped = [];
+  for (let n = Math.max(1, prev + 1); n < st.stage; n++) skipped.push(n);
+  return { stage: st.stage, targets, skipped, focus: targets.map(t => t.id) };
+}
+function introHTML(it, extra) {
+  const L = LESSONS[it.stage];
+  const okText = { 1: '已經放好', 2: '已經放好', 3: '已經放好', 4: '黃色朝上了', 5: '黃色朝上了', 6: '位置對了', 7: '位置對了' }[it.stage];
+  return `<div class="card intro-card">
+    <div class="label">第 ${it.stage} 關開始 · 先看懂再動手</div>
+    ${extra || ''}
+    ${it.skipped.length ? `<p style="color:var(--ok)">✓ 第 ${it.skipped.join('、')} 關你的方塊已經是完成的，直接從第 ${it.stage} 關開始。</p>` : ''}
+    <h3>這一關的目標</h3><p>${esc(L.goal)}</p>
+    <h3>現在要找的塊（3D 上發光的就是）</h3><p>${esc(STAGE_FIND[it.stage])}</p>
+    <ul class="targets">${it.targets.map(t => `<li data-id="${t.id}"><span class="pn">${esc(t.name)}</span><span>在「${esc(t.where)}」${t.detail ? '，' + esc(t.detail) : ''}</span><span class="st ${t.done ? 'ok' : 'todo'}">${t.done ? '✓ ' + okText : '要處理'}</span></li>`).join('')}</ul>
+    <p class="dim small" style="margin-top:10px">點清單上的塊，3D 上只會亮那一顆。對照手上的方塊找到它們之後，按「下一步」開始。</p>
+  </div>`;
+}
+function wireIntro(host, all) {
+  $$('.targets li', host).forEach(li => li.onclick = () => {
+    const on = li.classList.contains('on');
+    $$('.targets li', host).forEach(x => x.classList.remove('on'));
+    if (on) viewer.setFocus(all); else { li.classList.add('on'); viewer.setFocus([Number(li.dataset.id)]); }
+    if (!settings.focus) { settings.focus = true; saveSettings(); renderSettings(); viewer.applyLook(); }
+  });
+}
+function renderStageStrip(el, pl, withScramble) {
+  const st = pl.steps[pl.cur];
+  const cur = pl.atEnd ? 8 : (st ? st.stage : (withScramble ? 'S' : 1));
+  const order = withScramble ? ['S', 1, 2, 3, 4, 5, 6, 7] : [1, 2, 3, 4, 5, 6, 7];
+  const idx = cur === 0 ? order.indexOf(1) : cur === 8 ? order.length : order.indexOf(cur);
+  el.innerHTML = order.map((s, i) => `<div class="chip ${i < idx ? 'done' : i === idx ? 'on' : ''}"><b>${s === 'S' ? '◇' : s}</b>${s === 'S' ? '打亂' : STAGE_TITLES[s]}</div>`).join('');
+  return cur;
+}
+
+(function () {
+  const SAVE_KEY = 'cubelab.v2.mycube';
+  const FACE_ORDER = ['F', 'R', 'B', 'L', 'U', 'D'];
+  const FACE_SHORT = { F: '前', R: '右', B: '後', L: '左', U: '頂', D: '底' };
+  const GUIDE = {
+    F: '<b>前面（綠色中心）</b>：用原本的拿法，正對著綠色中心看，黃色在上面。',
+    R: '<b>右面（紅色中心）</b>：把整顆方塊往左轉，讓紅色中心朝向你，黃色保持在上面。',
+    B: '<b>後面（藍色中心）</b>：把整顆方塊轉半圈，讓藍色中心朝向你，黃色保持在上面。',
+    L: '<b>左面（橘色中心）</b>：把整顆方塊往右轉，讓橘色中心朝向你，黃色保持在上面。',
+    U: '<b>頂面（黃色中心）</b>：回到黃色朝上、綠色朝前，從正上方往下看。綠色那一面靠近你，在格子的<b>下緣</b>。',
+    D: '<b>底面（白色中心）</b>：從原本的拿法把方塊往上翻，讓白色中心朝向你。這時綠色那一面在上面，在格子的<b>上緣</b>。'
+  };
+  const MOBILE = () => matchMedia('(max-width: 820px)').matches;
+  let phase = 'input', fl = CI.blank(), color = 'W', face = 'F', bad = [], startFl = null, errorsHTML = '', infoHTML = '';
+  let active = false;
+
+  const player = new Player(viewer, $('#myPlayer'), {
+    meta: step => `<span class="zh">第 ${step.stage} 關 · ${STAGE_TITLES[step.stage]}</span>`,
+    doneText: '🎉 完成了！你手上的方塊六面都還原了。',
+    focus: (step, pl) => { const it = stageIntro(pl); return it ? it.focus : undefined; },
+    onChange: () => { renderSolve(); save(); },
+    onFinish: () => { progress.solves = (progress.solves || 0) + 1; saveProgress(); }
+  });
+
+  function save() {
+    if (phase === 'solve') saveJSON(SAVE_KEY, { phase, fl: startFl, p: player.p, at: Date.now() });
+    else saveJSON(SAVE_KEY, { phase, fl, at: Date.now() });
+  }
+  function counts() {
+    const n = {}; CI.COLORS.forEach(c => { n[c] = 0; });
+    C.FACE_KEYS.forEach(f => fl[f].forEach(c => { if (c) n[c]++; }));
+    return n;
+  }
+  const isBad = (f, i) => bad.some(b => b[0] === f && b[1] === i);
+  function cellStyle(c) { return c ? `background:${COLOR_HEX[c]}` : ''; }
+
+  function renderInput() {
+    const n = counts();
+    $('#palette').innerHTML = CI.COLORS.map(c => `<button class="pc ${color === c ? 'on' : ''}" data-c="${c}"><span class="sw" style="background:${COLOR_HEX[c]}"></span>${C.COLOR_NAME[c]}<span class="cnt ${n[c] === 9 ? 'full' : n[c] > 9 ? 'over' : ''}">${n[c]}/9</span></button>`).join('') +
+      `<button class="pc ${color === null ? 'on' : ''}" data-c=""><span class="sw erase"></span>擦掉<span class="cnt">&nbsp;</span></button>`;
+    $$('#palette .pc').forEach(b => b.onclick = () => { color = b.dataset.c || null; renderInput(); });
+    $('#faceTabs').innerHTML = FACE_ORDER.map(f => {
+      const filled = fl[f].filter(Boolean).length;
+      return `<button class="${f === face ? 'on' : ''} ${filled === 9 ? 'done' : ''}" data-f="${f}"><i style="background:${COLOR_HEX[C.HOME_COLOR[f]]}"></i>${FACE_SHORT[f]}<span class="ct">${filled}/9</span></button>`;
+    }).join('');
+    $$('#faceTabs button').forEach(b => b.onclick = () => selectFace(b.dataset.f, true));
+    $('#faceGuide').innerHTML = GUIDE[face];
+    const fi = FACE_ORDER.indexOf(face);
+    $('#faceEdit').innerHTML = `<div class="fgrid">${fl[face].map((c, i) => `<button class="fc ${c ? '' : 'empty'} ${i === 4 ? 'center' : ''} ${isBad(face, i) ? 'bad' : ''}" data-i="${i}" style="${cellStyle(c)}" aria-label="${CI.cellName(face, i)}"></button>`).join('')}</div>
+      <div class="fnav"><button class="btn" data-nav="-1" ${fi === 0 ? 'disabled' : ''}>← ${fi > 0 ? FACE_SHORT[FACE_ORDER[fi - 1]] + '面' : ''}</button><button class="btn primary" data-nav="1" ${fi === 5 ? 'disabled' : ''}>${fi < 5 ? FACE_SHORT[FACE_ORDER[fi + 1]] + '面' : ''} →</button></div>`;
+    $$('#faceEdit .fc').forEach(b => b.onclick = () => paint(face, Number(b.dataset.i)));
+    $$('#faceEdit [data-nav]').forEach(b => b.onclick = () => selectFace(FACE_ORDER[fi + Number(b.dataset.nav)], true));
+    $('#netEdit').innerHTML = ['U', 'L', 'F', 'R', 'B', 'D'].map(f => `<div class="nface ${f === face ? 'on' : ''}" data-f="${f}"><span class="fl">${C.FACE_NAME[f]}</span>${fl[f].map((c, i) => `<button class="nc ${c ? '' : 'empty'} ${i === 4 ? 'center' : ''} ${isBad(f, i) ? 'bad' : ''}" data-f="${f}" data-i="${i}" style="${cellStyle(c)}" aria-label="${CI.cellName(f, i)}"></button>`).join('')}</div>`).join('');
+    $$('#netEdit .nc').forEach(b => b.onclick = () => {
+      if (MOBILE()) { selectFace(b.dataset.f, true); return; }
+      selectFace(b.dataset.f, b.dataset.f !== face);
+      paint(b.dataset.f, Number(b.dataset.i));
+    });
+    $('#myErrors').innerHTML = errorsHTML + infoHTML;
+  }
+  function selectFace(f, moveCam) {
+    if (face !== f || moveCam) { face = f; if (moveCam) viewer.viewFace(f); renderInput(); }
+  }
+  function paint(f, i) {
+    if (i === 4) { toast('中心塊固定不能改：它決定這一面的顏色。'); return; }
+    fl[f][i] = color;
+    infoHTML = '';
+    if (errorsHTML) recheck();
+    viewer.setPaint(fl);
+    renderInput();
+    save();
+  }
+  function showErrors(v) {
+    bad = [];
+    v.errors.forEach(e => e.cells.forEach(c => bad.push(c)));
+    const ids = [];
+    v.errors.forEach(e => e.pieces.forEach(p => { const k = viewer.cube.at(p); if (k && ids.indexOf(k.id) < 0) ids.push(k.id); }));
+    viewer.setAlert(ids.length && ids.length <= 8 ? ids : null);
+    errorsHTML = errorBox(v);
+    renderInput();
+    const el = $('#myErrors');
+    el.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }
+  /* 已經顯示錯誤時，每塗一格就重新檢查，改對的地方紅框馬上消失 */
+  function recheck() {
+    const v = CI.validate(fl);
+    if (v.ok) {
+      bad = []; viewer.setAlert(null);
+      errorsHTML = '<div class="my-info">✓ 現在檢查都通過了，可以按「檢查並開始復原」。</div>';
+      return;
+    }
+    const onlyEmpty = v.errors.every(e => e.kind === 'empty');
+    bad = []; v.errors.forEach(e => { if (e.kind !== 'empty') e.cells.forEach(c => bad.push(c)); });
+    const ids = [];
+    v.errors.forEach(e => e.pieces.forEach(p => { const k = viewer.cube.at(p); if (k && ids.indexOf(k.id) < 0) ids.push(k.id); }));
+    viewer.setAlert(ids.length && ids.length <= 8 ? ids : null);
+    errorsHTML = onlyEmpty ? '' : errorBox(v);
+  }
+  function errorBox(v) {
+    return `<div class="my-errors"><h3>還不能開始：有地方要檢查</h3><ul class="clean">${v.errors.map(e => `<li>${esc(e.msg)}</li>`).join('')}</ul>
+      <p class="dim small">紅框的格子（3D 上紅色外框的塊）就是可疑的位置。改的時候這裡會自動重新檢查。</p></div>`;
+  }
+  $('#myCheck').onclick = () => {
+    const v = CI.validate(fl);
+    if (!v.ok) { showErrors(v); return; }
+    errorsHTML = ''; bad = []; viewer.setAlert(null);
+    startSolve(v.cube, fl, 0);
+  };
+  $('#myClear').onclick = () => {
+    if (C.FACE_KEYS.some(f => fl[f].some((c, i) => c && i !== 4)) && !confirm('確定要清除全部顏色重新塗嗎？')) return;
+    fl = CI.blank(); bad = []; errorsHTML = ''; infoHTML = ''; viewer.setAlert(null); viewer.setPaint(fl); renderInput(); save();
+  };
+  $('#mySolved').onclick = () => {
+    fl = CI.fromCube(new C.Cube()); bad = []; errorsHTML = '';
+    infoHTML = '<div class="my-info">已經填成完成狀態（六面同色）。接著只要把跟手上方塊<b>不一樣</b>的格子改掉就好。</div>';
+    viewer.setAlert(null); viewer.setPaint(fl); renderInput(); save();
+  };
+
+  function startSolve(cube, fl0, p, notice) {
+    phase = 'solve'; startFl = CI.clone(fl0);
+    const steps = C.solve(cube);
+    $('#myInput').hidden = true; $('#mySolve').hidden = false;
+    $('#myNotice').hidden = !notice && steps.length > 0;
+    $('#myNotice').innerHTML = steps.length ? (notice || '') : '你輸入的方塊已經是完成狀態了（六面同色）。可以按「輸入另一顆方塊」。';
+    player.load(cube, steps, { pointer: Math.max(0, Math.min(p || 0, steps.reduce((a, s) => a + s.moves.length, 0))), emptyText: '已經完成了，沒有要轉的。' });
+    if (active) enterSolve();
+    save();
+  }
+  function enterSolve() {
+    viewer.onPickSticker = null;
+    viewer.clearPaint();
+    player.activate();
+    activePlayer = player;
+    document.body.classList.add('has-bar');
+    viewer.resetView();
+    $('#panel').scrollTop = 0;
+  }
+  function backToInput(newFl, info) {
+    phase = 'input';
+    player.deactivate(); activePlayer = null;
+    document.body.classList.remove('has-bar');
+    fl = newFl; bad = []; errorsHTML = ''; infoHTML = info || '';
+    $('#myInput').hidden = false; $('#mySolve').hidden = true;
+    if (active) enterInput();
+    save();
+  }
+  function enterInput() {
+    callout.hide(); viewer.setArrowMove(null); viewer.setFocus(null);
+    viewer.setPaint(fl);
+    viewer.viewFace(face);
+    viewer.onPickSticker = hit => {
+      if (!hit || !hit.face) return;
+      selectFace(hit.face, false);
+      paint(hit.face, hit.idx);
+    };
+    renderInput();
+    $('#panel').scrollTop = 0;
+  }
+  function renderSolve() {
+    const cur = renderStageStrip($('#myStrip'), player, false);
+    setHudState(cur === 8 ? 'SOLVED' : 'MY CUBE · STAGE 0' + cur);
+    const it = stageIntro(player);
+    $('#myIntro').innerHTML = it ? introHTML(it) : '';
+    if (it) wireIntro($('#myIntro'), it.focus);
+  }
+  $('#myDiff').onclick = () => {
+    backToInput(CI.fromCube(player.stateAt(player.p)), '<div class="my-info">已經把畫面<b>目前</b>的樣子帶進來了。對照手上的方塊，只要改不一樣的格子，再按「檢查並開始復原」，就會從你手上的狀態重新算解法。</div>');
+  };
+  $('#myNew').onclick = () => {
+    if (!player.atEnd && player.p > 0 && !confirm('目前的進度會被清掉，確定要輸入另一顆方塊嗎？')) return;
+    backToInput(CI.blank(), '');
+  };
+
+  pages.mycube = {
+    get player() { return phase === 'solve' ? player : null; },
+    enter() {
+      active = true;
+      if (phase === 'solve') enterSolve(); else { setHudState('MY CUBE · INPUT'); enterInput(); }
+    },
+    leave() { active = false; player.deactivate(); activePlayer = null; viewer.onPickSticker = null; viewer.setAlert(null); viewer.clearPaint(); }
+  };
+  pages.mycube.inner = { player, get phase() { return phase; }, get fl() { return fl; }, setFl(x) { fl = CI.clone(x); renderInput(); viewer.setPaint(fl); save(); } };
+
+  /* 接著上次的進度 */
+  const saved = loadJSON(SAVE_KEY, null);
+  if (saved && saved.fl && C.FACE_KEYS.every(f => Array.isArray(saved.fl[f]) && saved.fl[f].length === 9)) {
+    if (saved.phase === 'solve') {
+      const v = CI.validate(saved.fl);
+      if (v.ok) {
+        const when = saved.at ? new Date(saved.at).toLocaleString('zh-TW', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
+        startSolve(v.cube, saved.fl, saved.p || 0, saved.p ? `已經接著上次的進度（${when}），從上次停下來的地方繼續。` : '');
+      } else fl = CI.clone(saved.fl);
+    } else fl = CI.clone(saved.fl);
+  }
+  renderInput();
 })();
 
 /* ---------- 計時器 ---------- */
